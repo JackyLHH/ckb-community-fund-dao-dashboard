@@ -33,6 +33,7 @@ export const voteEvidenceByProposalId: Record<string, ProposalVoting> = {
   // Keep the original Metaforo snapshot unchanged; do not infer from its tally.
   '11089': {
     "url": "https://talk.nervos.org/t/11089/19",
+    "metaforoThreadId": "81853",
     "status": "approved",
     "totalVotes": 113857181,
     "minimumVotes": 59100000,

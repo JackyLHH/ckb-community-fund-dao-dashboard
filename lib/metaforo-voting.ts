@@ -1,5 +1,34 @@
 import type { ProposalVoting } from './proposals';
 
+function metaforoThreadId(url: string) {
+  try {
+    const source = new URL(url);
+    if (source.origin !== 'https://dao.ckb.community') return undefined;
+    return source.pathname.match(/^\/thread\/[^/]+-(\d+)\/?$/)?.[1];
+  } catch {
+    return undefined;
+  }
+}
+
+export function indexMetaforoVotes(saved: Record<string, ProposalVoting>, reviewed: Record<string, ProposalVoting>) {
+  const threads = new Map<string, { id: string; vote: ProposalVoting }>();
+  // Index each source independently. A forum evidence URL cannot erase an
+  // earlier thread or attach its result to a new vote for the same proposal.
+  for (const [id, vote] of Object.entries(saved)) {
+    const thread = metaforoThreadId(vote.url);
+    if (thread) threads.set(thread, { id, vote });
+  }
+  for (const [id, vote] of Object.entries(reviewed)) {
+    const thread = vote.metaforoThreadId ?? metaforoThreadId(vote.url);
+    if (thread && /^\d+$/.test(thread)) threads.set(thread, { id, vote });
+  }
+  return threads;
+}
+
+export function canReuseClosedVote(vote: ProposalVoting | undefined, pollStatus: string) {
+  return pollStatus === 'expire' && vote?.closed === true && ['approved', 'rejected'].includes(vote.status);
+}
+
 function closingTimeFromCountdown(text: string, observedAt: Date) {
   const countdown = text.match(/\bVoting ends in\s+((?:\d+\s*(?:days?|hours?|minutes?|seconds?)[,\s]*)+)/i)?.[1];
   if (!countdown) return undefined;

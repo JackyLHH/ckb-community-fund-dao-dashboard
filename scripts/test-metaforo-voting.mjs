@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { mergeVoteSnapshots, parseMetaforoVoteCard, resolveVoteLifecycle, sourceProposalId } from '../lib/metaforo-voting.ts';
+import { canReuseClosedVote, indexMetaforoVotes, mergeVoteSnapshots, parseMetaforoVoteCard, resolveVoteLifecycle, sourceProposalId } from '../lib/metaforo-voting.ts';
 import { voteEvidenceByProposalId } from '../lib/status-evidence.ts';
 import { executionStatusTags } from '../lib/proposal-lifecycle.ts';
 
@@ -165,3 +165,22 @@ assert.equal(sourceProposalId(JSON.stringify(JSON.stringify(kireaOps))), '10809'
 assert.equal(sourceProposalId(kireaLink.replaceAll('/', '\\\\/')), '10809', 'Decode multiply escaped URL slashes');
 assert.equal(sourceProposalId('No source link'), null);
 console.log('Validated current-versus-historical proposal links, Quill escaped URLs, ambiguous sources, and numeric post URLs.');
+
+// The forum correction for Cellula must retain the original vote identity.
+const snapshot = JSON.parse(await readFile(new URL('../data/votes.generated.json', import.meta.url), 'utf8'));
+const oldCellula = snapshot.votes['11089'];
+const reviewedCellula = voteEvidenceByProposalId['11089'];
+const knownThreads = indexMetaforoVotes({ '11089': oldCellula }, { '11089': reviewedCellula });
+assert.deepEqual(knownThreads.get('81853'), { id: '11089', vote: reviewedCellula });
+assert.match(oldCellula.url, /-81853$/);
+assert.equal(reviewedCellula.totalVotes, 113857181);
+assert.equal(canReuseClosedVote(knownThreads.get('81853')?.vote, 'expire'), true);
+assert.equal(canReuseClosedVote(knownThreads.get('81853')?.vote, 'on'), false);
+assert.equal(canReuseClosedVote(undefined, 'expire'), false);
+assert.equal(canReuseClosedVote({ ...reviewedCellula, status: 'unknown' }, 'expire'), false);
+const newPoll = { ...oldCellula, url: oldCellula.url.replace(/81853$/, '99999'), status: 'active', closed: false };
+const afterRerun = indexMetaforoVotes({ '11089': newPoll }, { '11089': reviewedCellula });
+assert.equal(afterRerun.get('81853')?.vote, reviewedCellula);
+assert.equal(afterRerun.get('99999')?.vote, newPoll);
+assert.equal(canReuseClosedVote(afterRerun.get('99999')?.vote, 'on'), false);
+assert.equal(canReuseClosedVote(afterRerun.get('99999')?.vote, 'expire'), false);

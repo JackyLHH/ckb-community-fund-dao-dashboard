@@ -174,7 +174,15 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
     ],
   },
   '10937': {
-    milestoneDescriptionZhByTitle: {"M4: Keeper tip, pledge window and early finalization": "有关质押锁定中释放和退款的提示、截止日期后质押的修复（§6.5）、测试、测试网重新部署和端到端运行，以及任何人都可以运行的独立守护者脚本。在测试网上进行了两次管理员测试，结果发布在此帖中：两个管理员同时结算同一活动，以及一个管理员在周期中途被终止并重新启动（§6.5）。创作者可在目标达成后提前结算；该选项在创建活动时设置，此后不可更改，并在活动页面展示。"},
+    milestoneTitleZhByTitle: {
+      'M0: Trustless finalization, rebrand, landing page (delivered)': 'M0：免信任结算、品牌更新与项目介绍页（已交付）',
+    },
+    milestoneDescriptionZhByTitle: {
+      'M0: Trustless finalization, rebrand, landing page (delivered)': '将众筹总额记录在链上，由脚本验证结果；修复信任边界和资金流向问题；在测试网重新部署并用 JoyID 进行端到端测试；更新 CrowdCell 品牌及项目介绍页。目前已上线，见原提案第 5 节。',
+      'M1: Dashboards and discovery': '提供与钱包关联的索引器接口。「我的活动」显示活动状态、已筹金额、支持者和可执行操作。「我的认捐」显示每笔认捐的状态、结果、收据和可取回的押金。活动列表新增分类和搜索。',
+      'M3: Creator tooling and first real campaigns': '活动页面支持分享链接预览，并提供发起人指南和移动端质量测试。新增发起人在活动页发布动态的功能，以及中文界面。目标是让项目团队之外的用户在测试网上发起至少 3 个活动，并在原帖报告结果。',
+      "M4: Keeper tip, pledge window and early finalization": "有关质押锁定中释放和退款的提示、截止日期后质押的修复（§6.5）、测试、测试网重新部署和端到端运行，以及任何人都可以运行的独立守护者脚本。在测试网上进行了两次管理员测试，结果发布在此帖中：两个管理员同时结算同一活动，以及一个管理员在周期中途被终止并重新启动（§6.5）。创作者可在目标达成后提前结算；该选项在创建活动时设置，此后不可更改，并在活动页面展示。",
+    },
   },
   '11089': {
     updates: [{"title": "Cellula test report: payment retry, channel closure and LSP-offline recovery", "titleZh": "Cellula 测试报告：支付重试、通道关闭与 LSP 离线恢复", "titleEn": "Cellula test report: payment retry, channel closure and LSP-offline recovery", "date": "2026-11-06T00:49:59.562Z", "url": "https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/15", "author": "LusoCryptoLabs"}, {"title": "Servers ordered on 20 November: two KVM 8 machines, paid for 24 months up front, to 20 November 2028.", "titleEn": "Servers ordered on 20 November: two KVM 8 machines, paid for 24 months up front, to 20 November 2028.", "titleZh": "11 月 20 日已订购服务器：两台 KVM 8，预付 24 个月，至 2028 年 11 月 20 日。", "date": "2026-11-20T01:46:03.522Z", "url": "https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/23", "author": "LusoCryptoLabs"}],

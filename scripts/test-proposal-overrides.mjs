@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { reviewedDetailCache } from '../lib/proposal-detail-ux.ts';
 import { applyProposalObjectiveOverride, applyProposalMilestoneCorrections, proposalOverridesById } from '../lib/proposal-overrides.ts';
 
 const kaze = proposalOverridesById['10736'];
@@ -52,3 +53,29 @@ assert.equal(twine.updates, twineSource.updates);
 assert.equal(twineSource.overview.objective, 'Forum source overview', 'Source data is immutable');
 assert.equal(twine.overview.objectiveEn, proposalOverridesById['11228'].overviewObjective.en);
 assert.equal(twine.overview.objectiveZh, proposalOverridesById['11228'].overviewObjective.zh);
+
+const crowdCellRoadmap = [
+  ['M0: Trustless finalization, rebrand, landing page (delivered)', 1500, '登录页面', '项目介绍页'],
+  ['M1: Dashboards and discovery', 1200, '我的订阅', '我的认捐'],
+  ['M2: Creator identity', 900, '创建者身份', '创建者身份'],
+  ['M3: Creator tooling and first real campaigns', 600, '移动端问答', '移动端质量测试'],
+  ['M4: Keeper tip, pledge window and early finalization', 800, '显示在活动中 page.', '并在活动页面展示'],
+];
+const oldCrowdCell = {
+  id: '10937', status: 'executing', budgetLabel: '$5,000', updates: [],
+  overview: { milestones: crowdCellRoadmap.map(([title, budget, descriptionZh], index) => ({
+    title, budget, descriptionZh, descriptionEn: `English source ${index}`,
+  })) },
+};
+const refreshed = reviewedDetailCache(oldCrowdCell, proposalOverridesById['10937']);
+const correctedRoadmap = refreshed.overview.milestones;
+crowdCellRoadmap.forEach(([, , stale, expected], index) => {
+  assert.ok(correctedRoadmap[index].descriptionZh.includes(expected));
+  assert.equal(oldCrowdCell.overview.milestones[index].descriptionZh, stale);
+  const { titleZh, descriptionZh, ...sourceFields } = correctedRoadmap[index];
+  const { descriptionZh: oldTranslation, ...oldSourceFields } = oldCrowdCell.overview.milestones[index];
+  assert.deepEqual(sourceFields, oldSourceFields);
+});
+assert.equal(correctedRoadmap.reduce((sum, row) => sum + row.budget, 0), 5000);
+assert.equal(refreshed.status, oldCrowdCell.status);
+assert.equal(refreshed.budgetLabel, oldCrowdCell.budgetLabel);

@@ -1,5 +1,5 @@
 import type { Proposal, ProposalStatusTag } from './proposals';
-import type { ProposalOverride } from './proposal-overrides';
+import { applyProposalMilestoneCorrections, type ProposalOverride } from './proposal-overrides.ts';
 import type { ProgressUpdateCategory } from './digest-activity';
 
 export type UpdateFilter = 'all' | 'milestone' | 'completion' | 'major';
@@ -9,7 +9,7 @@ export function reviewedDetailCache(cached: Proposal, review?: ProposalOverride,
   if (!review) return cached;
   const { updates, allowNonAuthorUpdates: _allow, useOnlyOverrideUpdates: onlyReviewed, ...fields } = review;
   const reviewedUpdates = currentRecord?.updates ?? updates ?? [];
-  return {
+  const proposal = {
     ...cached,
     ...fields,
     // The current build's reviewed milestone translations outrank data saved
@@ -17,6 +17,9 @@ export function reviewedDetailCache(cached: Proposal, review?: ProposalOverride,
     ...(review.overview ? { overview: currentRecord?.overview ?? review.overview } : {}),
     updates: onlyReviewed ? reviewedUpdates : [...new Map([...cached.updates, ...reviewedUpdates].map((update) => [update.url, update])).values()],
   };
+  return review.milestoneDescriptionZhByTitle || review.milestoneTitleZhByTitle
+    ? applyProposalMilestoneCorrections(proposal)
+    : proposal;
 }
 
 // This is a display-only refinement for short, explicit report headings.
