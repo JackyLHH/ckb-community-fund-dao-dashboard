@@ -69,12 +69,22 @@ const paths=['votes.generated.json','lifecycle.generated.json','treasury-spendin
 const snapshot=await Promise.all(paths.map(path=>readFile(new URL('../data/'+path,import.meta.url),'utf8')));
 const realFetch=globalThis.fetch,realNow=Date.now;
 let requests=0,mode='success',clock=base;
+const latestBackup=run(21,'workflow_dispatch');
+const earlierNative=run(20,'schedule',-13*3600000);
+let nativeRequests=0;
 Date.now=()=>clock;
 globalThis.fetch=async (input,init)=>{
  requests++;assert.equal(init.headers.Authorization,undefined,'Public read-only monitoring does not use an access token');
  const url=new URL(String(input));assert.equal(url.host,'api.github.com');
  if(mode==='error')throw Error('Simulated outage');
- if(url.pathname.endsWith('/runs'))return Response.json({workflow_runs:[native]});
+ if(url.searchParams.get('event')==='schedule'){
+  nativeRequests++;
+  assert.equal(url.searchParams.get('branch'),'main');
+  assert.equal(url.searchParams.get('per_page'),'1');
+  if(mode==='native-error')return new Response(null,{status:503});
+  return Response.json({workflow_runs:[earlierNative]});
+ }
+ if(url.pathname.endsWith('/runs'))return Response.json({workflow_runs:[mode==='success'?native:latestBackup]});
  if(url.pathname.endsWith('/attempts/1/jobs'))return Response.json({jobs:jobs(at(-8*60000))});
  throw Error('Unexpected monitor request');
 };
@@ -84,9 +94,24 @@ try{
  assert.equal(report.sourceStates.votes,'fresh');assert.equal(report.schedule.lastRunAt,native.created_at);assert.equal(report.scheduleState,'fresh');
  assert.equal(report.checkedAt,at(0));assert.notEqual(report.checkedAt,report.sources.votes.lastSuccessAt);
  await GET();assert.equal(requests,2,'Repeated requests share a bounded five-minute cache');
+ mode='backup';clock+=6*60000;
+ const dispatchReport=await (await GET()).json();
+ assert.equal(nativeRequests,1);
+ assert.equal(dispatchReport.schedule.lastRunAt,earlierNative.created_at);
+ assert.equal(dispatchReport.scheduleState,'stale');
+ assert.equal(dispatchReport.latestRun.url,latestBackup.html_url);
+ assert.deepEqual(dispatchReport.sources,report.sources);
+ clock+=6*60000;
+ assert.equal((await (await GET()).json()).scheduleState,'stale');
+ assert.equal(nativeRequests,1,'The supplemental request is rate limited');
+ mode='native-error';clock+=30*60000;
+ const partialReport=await (await GET()).json();
+ assert.equal(nativeRequests,2);
+ assert.equal(partialReport.available,true,'Native metadata errors do not invalidate successfully observed sources');
+ assert.deepEqual(partialReport.schedule,dispatchReport.schedule,'Retain the last known native run across lookup failures');
  mode='error';clock+=6*60000;
  const unavailable=await GET();const fallback=await unavailable.json();
- assert.equal(fallback.available,false);assert.equal(fallback.state,'unknown');assert.equal(unavailable.headers.get('cache-control'),'no-store');
+ assert.equal(fallback.available,false);assert.equal(fallback.state,'stale');assert.equal(unavailable.headers.get('cache-control'),'no-store');
  assert.deepEqual(fallback.sources,report.sources,'Network failure preserves all actual successful times');
  clock+=2*3600000;
  const stale=await (await GET()).json();assert.equal(stale.state,'stale');assert.deepEqual(stale.sources,report.sources);

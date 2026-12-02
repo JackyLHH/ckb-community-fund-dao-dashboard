@@ -2,8 +2,10 @@ import { collectionHealthState, emptyCollectionHealth, observedCollectionHealth,
 
 const repository = 'https://api.github.com/repos/JackyLHH/ckb-community-fund-dao-dashboard';
 const ttl = 5 * 60 * 1000;
+const workflowRuns = '/actions/workflows/sync-votes.yml/runs?branch=main';
 let cached: { at: number; report: CollectionHealth } | null = null;
 let pending: Promise<CollectionHealth> | null = null;
+let lastNativeLookupAt: number | undefined;
 async function publicJson(path: string) {
   const response = await fetch(repository + path, {
     headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'CKB-Community-Fund-Dashboard/collection-health' },
@@ -29,18 +31,33 @@ async function backupStatus(): Promise<CollectionBackup | undefined> {
 }
 async function readHealth(): Promise<CollectionHealth> {
   const backup = backupStatus().catch(() => undefined);
-  const result = await publicJson('/actions/workflows/sync-votes.yml/runs?branch=main&per_page=10');
+  const result = await publicJson(workflowRuns + '&per_page=10');
   if (!Array.isArray(result.workflow_runs) || result.workflow_runs.length === 0) throw new Error('Incomplete run metadata');
   const runs = result.workflow_runs as WorkflowRun[];
-  // At most four public requests per five minutes; no GitHub token or new
-  // privileges. Per-step timestamps also expose partial collection failures.
+  // A long gap filled by watchdog runs can hide the last schedule event.
+  // Fetch it separately when needed, leaving job reads on the newest runs.
+  const now = Date.now();
+  const lookupNative = !runs.some(run => run.head_branch === 'main' && run.event === 'schedule')
+    && (lastNativeLookupAt === undefined || now - lastNativeLookupAt >= 30 * 60 * 1000);
+  let schedule: Promise<WorkflowRun | undefined> = Promise.resolve(undefined);
+  if (lookupNative) {
+    lastNativeLookupAt = now;
+    schedule = publicJson(workflowRuns + '&event=schedule&per_page=1')
+      .then(result => {
+        const run = result.workflow_runs?.[0] as WorkflowRun | undefined;
+        return run?.head_branch === 'main' && run.event === 'schedule' ? run : undefined;
+      }).catch(() => undefined);
+  }
+  // Bound the extra public lookup to twice an hour. New native runs in the
+  // main list are still visible immediately on the usual cache refresh.
   const completed = runs.filter(run => run.head_branch === 'main' && run.status === 'completed').slice(0, 3);
   const settled = await Promise.allSettled(completed.map(async run => {
     const result = await publicJson(`/actions/runs/${run.id}/attempts/${run.run_attempt ?? 1}/jobs?per_page=100`);
     if (!Array.isArray(result.jobs)) throw new Error('Incomplete job metadata');
     return { run, jobs: result.jobs as WorkflowJob[] };
   }));
-  const report = observedCollectionHealth(runs, settled.flatMap(result => result.status === 'fulfilled' ? [result.value] : []), Date.now(), cached?.report);
+  const lastNative = await schedule;
+  const report = observedCollectionHealth(lastNative ? [...runs, lastNative] : runs, settled.flatMap(result => result.status === 'fulfilled' ? [result.value] : []), Date.now(), cached?.report);
   if (settled.some(result => result.status === 'rejected')) { report.available = false; report.error = 'unavailable'; }
   const observedBackup = await backup;
   if (observedBackup) report.backup = observedBackup;
