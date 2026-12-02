@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-11-26T22:29:20.188Z",
+  "checkedAt": "2026-12-02T03:53:23.512Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -169,6 +169,13 @@
       "likes": 30,
       "occurredAt": "2026-11-26T05:01:33.183Z",
       "sourceUrl": "https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262/1"
+    },
+    {
+      "id": "vote-started:11258:82330",
+      "topicId": 11258,
+      "kind": "vote-started",
+      "occurredAt": "2026-12-02T03:22:21.000Z",
+      "sourceUrl": "https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330"
     }
   ],
   "discussions": {
