@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-07T12:38:29.063Z",
+  "checkedAt": "2026-12-07T13:38:32.566Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -298,21 +298,24 @@
     "11447": {
       "postId": 28157,
       "seenBeforeDeadline": [
-        "ebubedev"
+        "ebubedev",
+        "angel_beats"
       ],
       "timestamps": {
-        "ebubedev": "2026-12-07T12:25:53.000Z"
+        "ebubedev": "2026-12-07T12:25:53.000Z",
+        "angel_beats": "2026-12-07T13:10:31.000Z"
       },
       "orderedUsers": [
-        "ebubedev"
+        "ebubedev",
+        "angel_beats"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-07T12:38:26.379Z",
+        "checkedAt": "2026-12-07T13:38:29.824Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 1,
+        "currentLikes": 2,
         "listComplete": true,
-        "confirmedBefore": 1,
+        "confirmedBefore": 2,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
