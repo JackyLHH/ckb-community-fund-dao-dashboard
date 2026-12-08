@@ -86,6 +86,9 @@ assert.equal(
   'The digest and proposal detail page must resolve the same requested budget',
 );
 
+assert.equal(extractProposalBudget('A demo used $300. The kickoff payment is $1,400. I am requesting $7,000, payable in CKB.'), '$7,000');
+assert.equal(extractProposalBudget('A demo used $300. The proposed kickoff payment is $1,400.'), null);
+
 const rivetMilestoneTitle = 'Milestone 1 ($2,500): CoTA Onboarding and Sovereign Passport';
 const rivetMilestonePieces = [
   'CoTA account abstraction integration',

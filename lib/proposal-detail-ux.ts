@@ -17,7 +17,7 @@ export function reviewedDetailCache(cached: Proposal, review?: ProposalOverride,
     ...(review.overview ? { overview: currentRecord?.overview ?? review.overview } : {}),
     updates: onlyReviewed ? reviewedUpdates : [...new Map([...cached.updates, ...reviewedUpdates].map((update) => [update.url, update])).values()],
   };
-  return review.milestoneDescriptionZhByTitle || review.milestoneTitleZhByTitle
+  return review.overviewMilestones || review.milestoneDescriptionZhByTitle || review.milestoneTitleZhByTitle
     ? applyProposalMilestoneCorrections(proposal)
     : proposal;
 }

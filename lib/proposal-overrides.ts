@@ -49,6 +49,46 @@ export type ProposalOverride = {
 };
 
 export const proposalOverridesById: Record<string, ProposalOverride> = {
+  // QuotaCell's proposed development plan and staged payments: https://talk.nervos.org/t/11447/1
+  '11447': {
+    budgetLabel: '$7,000',
+    milestoneStructureZh: '启动款 + 3 个交付里程碑',
+    milestoneStructureEn: 'Kickoff payment + 3 delivery milestones',
+    overviewMilestones: [
+      {
+        title: 'Project kickoff',
+        titleZh: '项目启动款',
+        titleEn: 'Project kickoff',
+        description: 'The $1,400 kickoff payment will fund the start of development after approval, no earlier than December 19, 2026.',
+        descriptionZh: '提案获批后，首笔 $1,400 用于启动开发，最早于 2026 年 12 月 19 日开工。',
+        budget: '$1,400',
+      },
+      {
+        title: 'Milestone 1: Spending contracts and fund recovery',
+        titleZh: '里程碑 1：支出合约与资金找回',
+        titleEn: 'Milestone 1: Spending contracts and fund recovery',
+        description: 'Weeks 1–4. QuotaCell will update its spending contracts to manage up to eight spenders and sixteen approved recipients, retain cumulative spending history, and size the policy’s CKB capacity according to its configuration. It will remove CKB capacity that would otherwise stay locked permanently after closure, while preserving recovery of supported late deposits. The team will publish contract specifications, a threat model, adversarial tests, local-node verification, and measurements of CKB capacity, transaction size and validation cost. Completion will be demonstrated through public source code, reproducible tests and transaction-level evidence of both successful payments and rejected unauthorized operations.',
+        descriptionZh: '第 1–4 周。将更新支出合约，灵活管理最多 8 名支出人和 16 名获准收款人，保留累计支出历史，并按策略配置确定所需的 CKB 容量。将取消 Pocket 关闭后永久锁定的 CKB 容量，同时保留找回受支持的迟到存款的能力。将公布合约规格、威胁模型、对抗性测试、本地节点验证结果，以及 CKB 容量、交易大小和验证成本的测量数据。验收将以公开源代码、可复现测试和交易级证据为准，交易证据须同时证明合规付款成功，以及未授权操作被拒绝。',
+        budget: '$2,100',
+      },
+      {
+        title: 'Milestone 2: Application and developer tools',
+        titleZh: '里程碑 2：应用与开发者工具',
+        titleEn: 'Milestone 2: Application and developer tools',
+        description: 'Weeks 5–7. The team will improve the QuotaCell web application and Pocket discovery, make transaction handling more reliable, and validate UTXO Global and JoyID workflows. It will publish a TypeScript SDK with documentation, working examples for human-controlled and programmatic spending, and a standalone recovery CLI. Completion will be demonstrated through working application workflows, wallet integration tests, SDK releases and independent recovery demonstrations.',
+        descriptionZh: '第 5–7 周。将改进 QuotaCell 网页应用和 Pocket 查找功能，提高交易处理的可靠性，并验证 UTXO Global 与 JoyID 钱包流程。将发布 TypeScript SDK 和文档，提供人工操作和程序化支出的可运行示例，以及独立的资金找回命令行工具。验收将以可运行的应用流程、钱包集成测试、SDK 发布版本和独立资金找回演示为准。',
+        budget: '$2,100',
+      },
+      {
+        title: 'Milestone 3: Public release and testing',
+        titleZh: '里程碑 3：公开发布与测试',
+        titleEn: 'Milestone 3: Public release and testing',
+        description: 'Weeks 8–10. The updated contracts will be deployed to Pudge, with contract identities and on-chain lifecycle transactions published. The team will document feedback from external users and developers, run reproducible adversarial tests using mutated transactions, fix release-blocking defects, and publish complete application, integration and recovery documentation and a final delivery report. Completion will be demonstrated through public testnet transaction hashes, external testing records, security test results and released developer tools.',
+        descriptionZh: '第 8–10 周。将在 Pudge 测试网公开部署更新后的合约，公布合约标识及生命周期各环节的链上交易。将记录外部用户和开发者的测试反馈，开展可复现的交易变异对抗测试，修复阻碍发布的缺陷，并发布完整的应用、集成与资金找回文档及最终交付报告。验收将以公开测试网交易哈希、外部测试记录、安全测试结果和发布的开发者工具为准。',
+        budget: '$1,400',
+      },
+    ],
+  },
   // Reviewed plan only; retain the live objective/title and omit per-stage amounts.
   // Source: https://talk.nervos.org/t/11262, reviewed 2026-11-20.
   '11262': {
