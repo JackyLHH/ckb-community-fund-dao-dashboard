@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-07T22:38:20.284Z",
+  "checkedAt": "2026-12-08T04:53:13.574Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -304,7 +304,9 @@
         "web3legend",
         "jedi_dtechmaker",
         "kaylah",
-        "birdmannn"
+        "birdmannn",
+        "charlie_kong_b",
+        "ophiuchus"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -313,7 +315,9 @@
         "owk50ga": "2026-12-07T15:32:45.000Z",
         "web3legend": "2026-12-07T15:47:22.000Z",
         "kaylah": "2026-12-07T20:37:15.000Z",
-        "birdmannn": "2026-12-07T21:45:25.000Z"
+        "birdmannn": "2026-12-07T21:45:25.000Z",
+        "ophiuchus": "2026-12-08T04:43:01.000Z",
+        "charlie_kong_b": "2026-12-08T04:38:58.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -322,15 +326,17 @@
         "web3legend",
         "jedi_dtechmaker",
         "kaylah",
-        "birdmannn"
+        "birdmannn",
+        "charlie_kong_b",
+        "ophiuchus"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-07T22:38:17.548Z",
+        "checkedAt": "2026-12-08T04:53:10.802Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 7,
+        "currentLikes": 9,
         "listComplete": true,
-        "confirmedBefore": 7,
+        "confirmedBefore": 9,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
