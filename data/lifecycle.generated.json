@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-08T17:25:57.799Z",
+  "checkedAt": "2026-12-08T19:23:37.292Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -309,7 +309,8 @@
         "ophiuchus",
         "code3ks",
         "lestoneth",
-        "ayoub_lesfer"
+        "ayoub_lesfer",
+        "mannychino"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -323,7 +324,8 @@
         "charlie_kong_b": "2026-12-08T04:38:58.000Z",
         "code3ks": "2026-12-08T06:12:47.000Z",
         "lestoneth": "2026-12-08T16:03:44.000Z",
-        "ayoub_lesfer": "2026-12-08T17:23:15.000Z"
+        "ayoub_lesfer": "2026-12-08T17:23:15.000Z",
+        "mannychino": "2026-12-08T18:24:01.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -337,15 +339,16 @@
         "ophiuchus",
         "code3ks",
         "lestoneth",
-        "ayoub_lesfer"
+        "ayoub_lesfer",
+        "mannychino"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-08T17:25:54.588Z",
+        "checkedAt": "2026-12-08T19:23:34.057Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 12,
+        "currentLikes": 13,
         "listComplete": true,
-        "confirmedBefore": 12,
+        "confirmedBefore": 13,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
