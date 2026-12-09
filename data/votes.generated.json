@@ -85,14 +85,14 @@
     },
     "11258": {
       "url": "https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330",
-      "totalVotes": 77768612,
+      "totalVotes": 68268612,
       "minimumVotes": 33900000,
-      "yesPercent": 48.57,
+      "yesPercent": 55.32,
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-09T22:07:53.763Z",
-      "closesAt": "2026-12-10T00:00:53.763Z",
+      "verifiedAt": "2026-12-09T23:07:54.763Z",
+      "closesAt": "2026-12-10T00:00:54.763Z",
       "openedAt": "2026-12-02T03:22:21.000Z"
     }
   }
