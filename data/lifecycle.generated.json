@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-09T18:08:38.045Z",
+  "checkedAt": "2026-12-09T19:07:57.143Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -312,7 +312,10 @@
         "ayoub_lesfer",
         "mannychino",
         "victor_okenwa",
-        "lusocryptolabs"
+        "lusocryptolabs",
+        "abiodun_olutade",
+        "wuododhis",
+        "ejiogu_anselem"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -329,7 +332,10 @@
         "ayoub_lesfer": "2026-12-08T17:23:15.000Z",
         "mannychino": "2026-12-08T18:24:01.000Z",
         "victor_okenwa": "2026-12-09T09:57:38.000Z",
-        "lusocryptolabs": "2026-12-09T18:06:13.000Z"
+        "lusocryptolabs": "2026-12-09T18:06:13.000Z",
+        "ejiogu_anselem": "2026-12-09T18:34:18.000Z",
+        "wuododhis": "2026-12-09T18:27:41.000Z",
+        "abiodun_olutade": "2026-12-09T18:09:44.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -346,15 +352,18 @@
         "ayoub_lesfer",
         "mannychino",
         "victor_okenwa",
-        "lusocryptolabs"
+        "lusocryptolabs",
+        "abiodun_olutade",
+        "wuododhis",
+        "ejiogu_anselem"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-09T18:08:33.760Z",
+        "checkedAt": "2026-12-09T19:07:53.415Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 15,
+        "currentLikes": 18,
         "listComplete": true,
-        "confirmedBefore": 15,
+        "confirmedBefore": 18,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
