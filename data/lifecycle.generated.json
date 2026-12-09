@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-09T10:22:57.468Z",
+  "checkedAt": "2026-12-09T18:08:38.045Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -311,7 +311,8 @@
         "lestoneth",
         "ayoub_lesfer",
         "mannychino",
-        "victor_okenwa"
+        "victor_okenwa",
+        "lusocryptolabs"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -327,7 +328,8 @@
         "lestoneth": "2026-12-08T16:03:44.000Z",
         "ayoub_lesfer": "2026-12-08T17:23:15.000Z",
         "mannychino": "2026-12-08T18:24:01.000Z",
-        "victor_okenwa": "2026-12-09T09:57:38.000Z"
+        "victor_okenwa": "2026-12-09T09:57:38.000Z",
+        "lusocryptolabs": "2026-12-09T18:06:13.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -343,15 +345,16 @@
         "lestoneth",
         "ayoub_lesfer",
         "mannychino",
-        "victor_okenwa"
+        "victor_okenwa",
+        "lusocryptolabs"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-09T10:22:54.573Z",
+        "checkedAt": "2026-12-09T18:08:33.760Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 14,
+        "currentLikes": 15,
         "listComplete": true,
-        "confirmedBefore": 14,
+        "confirmedBefore": 15,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
