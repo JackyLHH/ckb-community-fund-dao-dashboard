@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-10T12:07:56.625Z",
+  "checkedAt": "2026-12-10T13:08:27.533Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -327,7 +327,8 @@
         "wuododhis",
         "ejiogu_anselem",
         "hallab",
-        "ajay"
+        "ajay",
+        "matt_ckb"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -349,7 +350,8 @@
         "wuododhis": "2026-12-09T18:27:41.000Z",
         "abiodun_olutade": "2026-12-09T18:09:44.000Z",
         "hallab": "2026-12-10T04:23:10.000Z",
-        "ajay": "2026-12-10T06:08:37.000Z"
+        "ajay": "2026-12-10T06:08:37.000Z",
+        "matt_ckb": "2026-12-10T13:06:31.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -371,15 +373,16 @@
         "wuododhis",
         "ejiogu_anselem",
         "hallab",
-        "ajay"
+        "ajay",
+        "matt_ckb"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T07:07:48.375Z",
+        "checkedAt": "2026-12-10T13:08:24.156Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 20,
+        "currentLikes": 21,
         "listComplete": true,
-        "confirmedBefore": 20,
+        "confirmedBefore": 21,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
@@ -390,25 +393,31 @@
       "seenBeforeDeadline": [
         "code3ks",
         "ticoworld",
-        "clinton6801"
+        "clinton6801",
+        "gifted",
+        "neon.bit"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
         "clinton6801": "2026-12-10T11:53:37.000Z",
-        "ticoworld": "2026-12-10T11:11:51.000Z"
+        "ticoworld": "2026-12-10T11:11:51.000Z",
+        "neon.bit": "2026-12-10T12:52:17.000Z",
+        "gifted": "2026-12-10T12:31:22.000Z"
       },
       "orderedUsers": [
         "code3ks",
         "ticoworld",
-        "clinton6801"
+        "clinton6801",
+        "gifted",
+        "neon.bit"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T12:07:51.821Z",
+        "checkedAt": "2026-12-10T13:08:24.156Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 3,
+        "currentLikes": 5,
         "listComplete": true,
-        "confirmedBefore": 3,
+        "confirmedBefore": 5,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
