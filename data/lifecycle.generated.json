@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-10T19:08:23.986Z",
+  "checkedAt": "2026-12-10T20:00:23.923Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -405,7 +405,11 @@
         "ayoub_lesfer",
         "owk50ga",
         "ophiuchus",
-        "matt_ckb"
+        "matt_ckb",
+        "konquest",
+        "bolaji1729",
+        "beebozy",
+        "charlie_kong_b"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -419,7 +423,11 @@
         "owk50ga": "2026-12-10T17:48:10.000Z",
         "truthixify": "2026-12-10T17:38:28.000Z",
         "ophiuchus": "2026-12-10T18:13:22.000Z",
-        "matt_ckb": "2026-12-10T18:52:53.000Z"
+        "matt_ckb": "2026-12-10T18:52:53.000Z",
+        "charlie_kong_b": "2026-12-10T19:58:04.000Z",
+        "bolaji1729": "2026-12-10T19:30:01.000Z",
+        "beebozy": "2026-12-10T19:56:17.000Z",
+        "konquest": "2026-12-10T19:23:47.000Z"
       },
       "orderedUsers": [
         "code3ks",
@@ -433,15 +441,19 @@
         "ayoub_lesfer",
         "owk50ga",
         "ophiuchus",
-        "matt_ckb"
+        "matt_ckb",
+        "konquest",
+        "bolaji1729",
+        "beebozy",
+        "charlie_kong_b"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T19:08:20.566Z",
+        "checkedAt": "2026-12-10T20:00:19.183Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 12,
+        "currentLikes": 16,
         "listComplete": true,
-        "confirmedBefore": 12,
+        "confirmedBefore": 16,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
