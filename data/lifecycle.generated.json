@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-09T19:07:57.143Z",
+  "checkedAt": "2026-12-10T00:08:14.251Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -176,6 +176,16 @@
       "kind": "vote-started",
       "occurredAt": "2026-12-02T03:22:21.000Z",
       "sourceUrl": "https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330"
+    },
+    {
+      "id": "vote-ended:11258:82330",
+      "topicId": 11258,
+      "kind": "vote-ended",
+      "occurredAt": "2026-12-10T00:08:10.940Z",
+      "sourceUrl": "https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330",
+      "totalVotes": 68268612,
+      "yesPercent": 55.32,
+      "approved": true
     }
   ],
   "discussions": {
