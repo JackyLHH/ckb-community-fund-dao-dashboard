@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-10T15:07:58.465Z",
+  "checkedAt": "2026-12-10T18:08:04.596Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -400,7 +400,10 @@
         "gifted",
         "neon.bit",
         "nvmseyi",
-        "birdmannn"
+        "birdmannn",
+        "truthixify",
+        "ayoub_lesfer",
+        "owk50ga"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -409,7 +412,10 @@
         "neon.bit": "2026-12-10T12:52:17.000Z",
         "gifted": "2026-12-10T12:31:22.000Z",
         "nvmseyi": "2026-12-10T13:09:36.000Z",
-        "birdmannn": "2026-12-10T14:25:34.000Z"
+        "birdmannn": "2026-12-10T14:25:34.000Z",
+        "ayoub_lesfer": "2026-12-10T17:44:48.000Z",
+        "owk50ga": "2026-12-10T17:48:10.000Z",
+        "truthixify": "2026-12-10T17:38:28.000Z"
       },
       "orderedUsers": [
         "code3ks",
@@ -418,15 +424,18 @@
         "gifted",
         "neon.bit",
         "nvmseyi",
-        "birdmannn"
+        "birdmannn",
+        "truthixify",
+        "ayoub_lesfer",
+        "owk50ga"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T15:07:53.713Z",
+        "checkedAt": "2026-12-10T18:07:59.404Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 7,
+        "currentLikes": 10,
         "listComplete": true,
-        "confirmedBefore": 7,
+        "confirmedBefore": 10,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
