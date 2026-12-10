@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-10T11:07:58.257Z",
+  "checkedAt": "2026-12-10T12:07:56.625Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -388,21 +388,27 @@
     "11454": {
       "postId": 28232,
       "seenBeforeDeadline": [
-        "code3ks"
+        "code3ks",
+        "ticoworld",
+        "clinton6801"
       ],
       "timestamps": {
-        "code3ks": "2026-12-10T10:30:31.000Z"
+        "code3ks": "2026-12-10T10:30:31.000Z",
+        "clinton6801": "2026-12-10T11:53:37.000Z",
+        "ticoworld": "2026-12-10T11:11:51.000Z"
       },
       "orderedUsers": [
-        "code3ks"
+        "code3ks",
+        "ticoworld",
+        "clinton6801"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T11:07:54.672Z",
+        "checkedAt": "2026-12-10T12:07:51.821Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 1,
+        "currentLikes": 3,
         "listComplete": true,
-        "confirmedBefore": 1,
+        "confirmedBefore": 3,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
