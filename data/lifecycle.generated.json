@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-11T04:52:50.998Z",
+  "checkedAt": "2026-12-11T14:23:26.538Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -330,7 +330,9 @@
         "ajay",
         "matt_ckb",
         "broihan",
-        "raymond_chidera_efit"
+        "raymond_chidera_efit",
+        "rikokurnia",
+        "mulandi_cecilia"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -355,7 +357,9 @@
         "ajay": "2026-12-10T06:08:37.000Z",
         "matt_ckb": "2026-12-10T13:06:31.000Z",
         "broihan": "2026-12-10T13:36:13.000Z",
-        "raymond_chidera_efit": "2026-12-10T23:17:08.000Z"
+        "raymond_chidera_efit": "2026-12-10T23:17:08.000Z",
+        "mulandi_cecilia": "2026-12-11T14:09:58.000Z",
+        "rikokurnia": "2026-12-11T13:47:28.000Z"
       },
       "orderedUsers": [
         "ebubedev",
@@ -380,15 +384,17 @@
         "ajay",
         "matt_ckb",
         "broihan",
-        "raymond_chidera_efit"
+        "raymond_chidera_efit",
+        "rikokurnia",
+        "mulandi_cecilia"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-10T23:52:57.324Z",
+        "checkedAt": "2026-12-11T14:23:23.064Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 23,
+        "currentLikes": 25,
         "listComplete": true,
-        "confirmedBefore": 23,
+        "confirmedBefore": 25,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
