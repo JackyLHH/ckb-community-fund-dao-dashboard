@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-12T19:16:55.507Z",
+  "checkedAt": "2026-12-12T20:08:16.196Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -336,7 +336,10 @@
         "tu_tran_thanh",
         "trinh_bach",
         "longdevbf",
-        "jnr6"
+        "jnr6",
+        "jesse_essej",
+        "lucid",
+        "qwin_daline"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -396,15 +399,18 @@
         "tu_tran_thanh",
         "trinh_bach",
         "longdevbf",
-        "jnr6"
+        "jnr6",
+        "jesse_essej",
+        "lucid",
+        "qwin_daline"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-12T15:37:45.403Z",
+        "checkedAt": "2026-12-12T20:08:13.236Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 29,
+        "currentLikes": 32,
         "listComplete": true,
-        "confirmedBefore": 29,
+        "confirmedBefore": 32,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
