@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-12T08:38:12.911Z",
+  "checkedAt": "2026-12-12T11:37:56.388Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -433,7 +433,8 @@
         "tun_tunn03",
         "tu_tran_thanh",
         "rikokurnia",
-        "ajay"
+        "ajay",
+        "ariady-putra"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -458,7 +459,8 @@
         "tun_tunn03": "2026-12-12T03:16:25.000Z",
         "tu_tran_thanh": "2026-12-12T07:08:14.000Z",
         "rikokurnia": "2026-12-12T07:15:22.000Z",
-        "ajay": "2026-12-12T08:32:08.000Z"
+        "ajay": "2026-12-12T08:32:08.000Z",
+        "ariady-putra": "2026-12-12T11:03:24.000Z"
       },
       "orderedUsers": [
         "code3ks",
@@ -483,15 +485,16 @@
         "tun_tunn03",
         "tu_tran_thanh",
         "rikokurnia",
-        "ajay"
+        "ajay",
+        "ariady-putra"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-12T08:38:09.497Z",
+        "checkedAt": "2026-12-12T11:37:52.523Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 23,
+        "currentLikes": 24,
         "listComplete": true,
-        "confirmedBefore": 23,
+        "confirmedBefore": 24,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
