@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-12T07:38:16.349Z",
+  "checkedAt": "2026-12-12T08:38:12.911Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -334,7 +334,8 @@
         "rikokurnia",
         "mulandi_cecilia",
         "tu_tran_thanh",
-        "trinh_bach"
+        "trinh_bach",
+        "longdevbf"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -392,15 +393,16 @@
         "rikokurnia",
         "mulandi_cecilia",
         "tu_tran_thanh",
-        "trinh_bach"
+        "trinh_bach",
+        "longdevbf"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-12T07:38:12.733Z",
+        "checkedAt": "2026-12-12T08:38:09.497Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 27,
+        "currentLikes": 28,
         "listComplete": true,
-        "confirmedBefore": 27,
+        "confirmedBefore": 28,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
@@ -430,7 +432,8 @@
         "mulandi_cecilia",
         "tun_tunn03",
         "tu_tran_thanh",
-        "rikokurnia"
+        "rikokurnia",
+        "ajay"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -454,7 +457,8 @@
         "mulandi_cecilia": "2026-12-11T17:46:41.000Z",
         "tun_tunn03": "2026-12-12T03:16:25.000Z",
         "tu_tran_thanh": "2026-12-12T07:08:14.000Z",
-        "rikokurnia": "2026-12-12T07:15:22.000Z"
+        "rikokurnia": "2026-12-12T07:15:22.000Z",
+        "ajay": "2026-12-12T08:32:08.000Z"
       },
       "orderedUsers": [
         "code3ks",
@@ -478,15 +482,16 @@
         "mulandi_cecilia",
         "tun_tunn03",
         "tu_tran_thanh",
-        "rikokurnia"
+        "rikokurnia",
+        "ajay"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-12T07:38:12.733Z",
+        "checkedAt": "2026-12-12T08:38:09.497Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 22,
+        "currentLikes": 23,
         "listComplete": true,
-        "confirmedBefore": 22,
+        "confirmedBefore": 23,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
