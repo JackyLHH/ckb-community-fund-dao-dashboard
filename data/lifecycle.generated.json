@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-14T04:53:08.780Z",
+  "checkedAt": "2026-12-14T09:53:11.866Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -341,7 +341,8 @@
         "lucid",
         "qwin_daline",
         "arthurzhang",
-        "truthixify"
+        "truthixify",
+        "t_silva"
       ],
       "timestamps": {
         "ebubedev": "2026-12-07T12:25:53.000Z",
@@ -406,15 +407,16 @@
         "lucid",
         "qwin_daline",
         "arthurzhang",
-        "truthixify"
+        "truthixify",
+        "t_silva"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-14T01:53:13.481Z",
+        "checkedAt": "2026-12-14T09:53:08.291Z",
         "deadline": "2026-12-14T12:22:37.518Z",
-        "currentLikes": 34,
+        "currentLikes": 35,
         "listComplete": true,
-        "confirmedBefore": 34,
+        "confirmedBefore": 35,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
