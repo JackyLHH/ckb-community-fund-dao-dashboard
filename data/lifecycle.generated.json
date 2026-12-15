@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-14T12:53:22.134Z",
+  "checkedAt": "2026-12-15T02:13:51.611Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -194,6 +194,13 @@
       "likes": 35,
       "occurredAt": "2026-12-14T12:22:37.518Z",
       "sourceUrl": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/1"
+    },
+    {
+      "id": "vote-started:11447:82449",
+      "topicId": 11447,
+      "kind": "vote-started",
+      "occurredAt": "2026-12-14T23:57:10.000Z",
+      "sourceUrl": "https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449"
     }
   ],
   "discussions": {
