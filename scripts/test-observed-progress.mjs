@@ -39,6 +39,7 @@ const invisibookBreak = '<p>周报</p><p>2026.12.8 ~ 2026.12.20</p><p>休息两�
 const invisibookWork = '<p>周报</p><p>2026.12.7</p><ul><li>开发milestone.4 的的 UTXO的 withdraw和deposit部分的zk功能</li></ul>';
 check(invisibookBreak, false);
 check(invisibookWork, true);
+check('<p>周报</p><p>2026.11.29</p><ul><li>继续上周的事情</li></ul>', true);
 check('<h2>Weekly report</h2><p>We are taking a break for two weeks.</p>', false);
 check('<h2>Weekly report</h2><p>We will implement the new API next week.</p>', false);
 assert.match(proposalOverridesById['10015'].updates.find(row => /\/10015\/34\?/.test(row.url)).titleZh, /Fiber Network/);
