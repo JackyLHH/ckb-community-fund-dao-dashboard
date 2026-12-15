@@ -153,6 +153,12 @@ assert.equal(sourceProposalId(`First proposal: ${crowdOld}\n**Discussion thread:
 assert.equal(sourceProposalId(`${crowdOld}\n${crowdCurrent}`), null, 'Unlabelled multiple grants remain ambiguous');
 assert.equal(sourceProposalId(`Discussion thread: ${crowdCurrent}\nDIS link: ${crowdOld}`), null, 'Conflicting explicit source links must not be guessed');
 assert.equal(sourceProposalId('Discussion thread: https://talk.nervos.org/t/10937/3'), '10937', 'Numeric post links retain the topic ID, not the post number');
+const quotaSource = 'https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447';
+for (const label of ['Original proposal and discussion:', '原始提案及讨论：']) {
+  const content = `Referenced proposal: ${crowdOld}\n**${label}** [QuotaCell](${quotaSource})`;
+  assert.equal(sourceProposalId(content), '11447', 'Vote 82449 should map to QuotaCell');
+  assert.equal(sourceProposalId(`${content}\nDIS link: ${crowdCurrent}`), null, 'Conflicting source labels remain ambiguous');
+}
 const kireaLink = 'https://talk.nervos.org/t/dis-kirea-finance-native-rwa-lending-infrastructure-for-ckb-dis-kirea-finance-ckb-rwa/10809';
 const kireaOps = [
   { insert: 'Community discussion: ' },

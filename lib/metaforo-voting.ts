@@ -71,7 +71,7 @@ export function sourceProposalId(content: string) {
   // An explicitly labelled discussion link identifies the current proposal,
   // even when the body also cites a previous grant or other projects.
   const labelled = text.split(/\r?\n/).filter((line) =>
-    /^\s*(?:[-*#>]\s*)*(?:\*\*)?(?:discussion\s+(?:thread|link)|community\s+discussion|DIS\s+link|讨论帖(?:链接)?|讨论链接)\s*(?:\*\*)?\s*[:：]/i.test(line));
+    /^\s*(?:[-*#>]\s*)*(?:\*\*)?(?:discussion\s+(?:thread|link)|community\s+discussion|original\s+proposal\s+and\s+discussion|DIS\s+link|原始提案及讨论|讨论帖(?:链接)?|讨论链接)\s*(?:\*\*)?\s*[:：]/i.test(line));
   const explicitIds = [...new Set(labelled.flatMap((line) => [...line.matchAll(linkPattern)].map((match) => match[2])))];
   if (explicitIds.length) return explicitIds.length === 1 ? explicitIds[0] : null;
   const discussions = links.filter((match) => /^dis-/i.test(match[1] || ''));

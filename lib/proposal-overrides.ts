@@ -1123,7 +1123,7 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
       },
       {
         title: 'Weekly Report — 2026.07.05: Proof of Buying implementation and Fiber research',
-        titleZh: '周报 2026.07.05：继续实现 Proof of Buying，并尝试引入 Fiber 网络辅助共识',
+        titleZh: '周报 2026.07.05：继续实现 Proof of Buying，并尝试引入 Fiber Network 辅助共识',
         titleEn: 'Weekly Report — 2026.07.05: Continued implementing Proof of Buying and explored using the Fiber Network to assist consensus.',
         date: '2026-07-05T15:06:32.520Z',
         url: 'https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/34?u=jackylhh',
