@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-15T02:13:51.611Z",
+  "checkedAt": "2026-12-15T07:07:55.011Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -353,7 +353,8 @@
         "trannhi27",
         "kaylah",
         "trinh_bach",
-        "broihan"
+        "broihan",
+        "jedi_dtechmaker"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -416,15 +417,16 @@
         "trannhi27",
         "kaylah",
         "trinh_bach",
-        "broihan"
+        "broihan",
+        "jedi_dtechmaker"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-14T04:53:05.347Z",
+        "checkedAt": "2026-12-15T07:07:52.310Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 31,
+        "currentLikes": 32,
         "listComplete": true,
-        "confirmedBefore": 31,
+        "confirmedBefore": 32,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
