@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-16T07:52:58.343Z",
+  "checkedAt": "2026-12-16T16:13:51.960Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -356,7 +356,8 @@
         "broihan",
         "jedi_dtechmaker",
         "james.td",
-        "trung_do"
+        "trung_do",
+        "lotus_lu"
       ],
       "timestamps": {
         "code3ks": "2026-12-10T10:30:31.000Z",
@@ -422,15 +423,16 @@
         "broihan",
         "jedi_dtechmaker",
         "james.td",
-        "trung_do"
+        "trung_do",
+        "lotus_lu"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-16T07:52:55.023Z",
+        "checkedAt": "2026-12-16T16:13:48.649Z",
         "deadline": "2026-12-17T10:09:14.691Z",
-        "currentLikes": 34,
+        "currentLikes": 35,
         "listComplete": true,
-        "confirmedBefore": 34,
+        "confirmedBefore": 35,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
