@@ -97,14 +97,14 @@
     },
     "11447": {
       "url": "https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449",
-      "totalVotes": 353558,
+      "totalVotes": 453660,
       "minimumVotes": 16900914,
       "yesPercent": 100,
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-16T07:52:54.519Z",
-      "closesAt": "2026-12-23T00:00:54.519Z",
+      "verifiedAt": "2026-12-16T08:52:46.863Z",
+      "closesAt": "2026-12-23T00:00:46.863Z",
       "openedAt": "2026-12-14T23:57:10.000Z"
     }
   }
