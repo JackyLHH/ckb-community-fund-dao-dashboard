@@ -1,7 +1,7 @@
 import { reviewedProposalWithdrawal } from '../lib/proposal-withdrawals.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { discussionDeadline, readDiscussionEvidence, voteLifecycleEvents } from '../lib/digest-lifecycle.ts';
+import { discussionDeadline, readDiscussionEvidence, reconcileVoteEventCorrection, voteLifecycleEvents } from '../lib/digest-lifecycle.ts';
 import { looksLikeProposal } from '../lib/proposal-title.js';
 
 const output = new URL('../data/lifecycle.generated.json', import.meta.url);
@@ -12,7 +12,13 @@ snapshot.enabledAt ||= new Date(now).toISOString();
 const enabled = Date.parse(snapshot.enabledAt);
 const existing = new Set(snapshot.events.map((event) => event.id));
 const append = (event) => {
-  if (existing.has(event.id)) return;
+  if (existing.has(event.id)) {
+    if (event.kind === 'vote-ended' && event.correctionUrl) {
+      const index = snapshot.events.findIndex((saved) => saved.id === event.id);
+      snapshot.events[index] = reconcileVoteEventCorrection(snapshot.events[index], event);
+    }
+    return;
+  }
   snapshot.events.push(event); existing.add(event.id);
   console.log(`Observed ${event.kind} for proposal ${event.topicId}`);
 };

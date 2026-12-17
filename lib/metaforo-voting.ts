@@ -29,6 +29,16 @@ export function canReuseClosedVote(vote: ProposalVoting | undefined, pollStatus:
   return pollStatus === 'expire' && vote?.closed === true && ['approved', 'rejected'].includes(vote.status);
 }
 
+export function applyReviewedVoteCorrections(votes: Record<string, ProposalVoting>, reviewed: Record<string, ProposalVoting>) {
+  for (const [id, correction] of Object.entries(reviewed)) {
+    const previous = votes[id];
+    if (correction.correctionUrl && correction.closed && previous?.closed
+      && correction.metaforoThreadId === metaforoThreadId(previous.url)) {
+      votes[id] = { ...previous, ...correction };
+    }
+  }
+}
+
 function closingTimeFromCountdown(text: string, observedAt: Date) {
   const countdown = text.match(/\bVoting ends in\s+((?:\d+\s*(?:days?|hours?|minutes?|seconds?)[,\s]*)+)/i)?.[1];
   if (!countdown) return undefined;

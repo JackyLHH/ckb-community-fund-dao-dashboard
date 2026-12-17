@@ -27,6 +27,7 @@ export type ProposalStatus = ProposalStatusTag | 'paused';
 export type ProposalVoting = {
   url: string;
   metaforoThreadId?: string;
+  correctionUrl?: string;
   status: 'unknown' | 'active' | 'approved' | 'rejected';
   totalVotes?: number;
   minimumVotes?: number;

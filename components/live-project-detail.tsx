@@ -71,6 +71,7 @@ function VotePanel({ proposal }: { proposal: Proposal }) {
     })}</div>
     {voting.minimumVotes === 0 && <p className="mt-3 text-xs leading-5 text-muted-foreground">{t('Metaforo 原页面的最低票数为 0，此处按来源展示。', 'Metaforo records a quorum of 0; this value is reproduced from the source.')}</p>}
     {(voting.noteZh || voting.noteEn) && <p className="mt-4 text-sm leading-6 text-muted-foreground">{locale === 'en' ? voting.noteEn ?? voting.noteZh : voting.noteZh ?? voting.noteEn}</p>}
+    {voting.correctionUrl && <a href={voting.correctionUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-primary underline">{t('查看委员会更正', 'View committee correction')}</a>}
     {timestamp && Number.isFinite(timestamp.getTime()) && <p className="mt-4 text-xs leading-5 text-muted-foreground">{t('投票数据核验时间：', 'Voting data verified: ')}<time dateTime={voting.verifiedAt}>{timestamp.toLocaleString(locale === 'en' ? 'en-US' : 'zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' })}</time> UTC+8</p>}
     <a href={voting.url} target="_blank" rel="noreferrer" className={`${action} mt-5 w-full text-primary`}>{active ? t('前往投票', 'Cast your vote') : t('查看投票来源', 'View voting source')}<ArrowUpRight className="size-4" aria-hidden="true" /></a>
   </section>;

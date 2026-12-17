@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { canReuseClosedVote, indexMetaforoVotes, parseMetaforoVoteCard, sourceProposalId } from '../lib/metaforo-voting.ts';
+import { applyReviewedVoteCorrections, canReuseClosedVote, indexMetaforoVotes, parseMetaforoVoteCard, sourceProposalId } from '../lib/metaforo-voting.ts';
 import { voteEvidenceByProposalId } from '../lib/status-evidence.ts';
 
 const output = new URL('../data/votes.generated.json', import.meta.url);
@@ -86,5 +86,6 @@ try {
     if (threads.length < 20 || !newThreads) break;
   }
 } finally { await browser.close(); }
+applyReviewedVoteCorrections(next.votes, voteEvidenceByProposalId);
 await writeFile(output, `${JSON.stringify(next, null, 2)}\n`);
 if (failures) process.exitCode = 1;

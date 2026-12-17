@@ -8,7 +8,7 @@ export type LifecycleEvent = {
 } & (
   | { kind: 'discussion-ended'; likes: number }
   | { kind: 'vote-started' }
-  | { kind: 'vote-ended'; totalVotes: number; yesPercent: number; approved: boolean }
+  | { kind: 'vote-ended'; totalVotes: number; yesPercent: number; approved: boolean; correctionUrl?: string }
 );
 
 export type LifecycleSnapshot = {
@@ -213,7 +213,7 @@ export function lifecycleStatus(event: LifecycleEvent): Array<'voting' | 'vote-p
 
 export function voteLifecycleEvents(topicId: number, vote: {
   url: string; openedAt?: string; closedAt?: string; closed?: boolean;
-  status: string; totalVotes?: number; yesPercent?: number;
+  status: string; totalVotes?: number; yesPercent?: number; correctionUrl?: string;
 }, enabledAt: string): LifecycleEvent[] {
   const enabled = Date.parse(enabledAt);
   if (!Number.isSafeInteger(topicId) || topicId <= 0 || !Number.isFinite(enabled)
@@ -234,8 +234,16 @@ export function voteLifecycleEvents(topicId: number, vote: {
     id: `vote-ended:${topicId}:${poll}`, topicId, kind: 'vote-ended',
     occurredAt: new Date(closedAt).toISOString(), sourceUrl: vote.url,
     totalVotes: vote.totalVotes!, yesPercent: vote.yesPercent!, approved: vote.status === 'approved',
+    ...(vote.correctionUrl ? { correctionUrl: vote.correctionUrl } : {}),
   });
   return events;
+}
+
+export function reconcileVoteEventCorrection(existing: LifecycleEvent, observed: LifecycleEvent): LifecycleEvent {
+  if (existing.id !== observed.id || existing.kind !== 'vote-ended'
+    || observed.kind !== 'vote-ended' || !observed.correctionUrl) return existing;
+  return { ...existing, totalVotes: observed.totalVotes, yesPercent: observed.yesPercent,
+    approved: observed.approved, correctionUrl: observed.correctionUrl };
 }
 
 export function pendingLifecycleEvents(snapshot: LifecycleSnapshot, now = Date.now()) {

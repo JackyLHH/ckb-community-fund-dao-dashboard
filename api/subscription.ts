@@ -8,6 +8,7 @@ import {
   type Proposal,
 } from '../lib/proposals.js';
 import { proposalOverridesById } from '../lib/proposal-overrides.js';
+import { reviewedProposalWithdrawal } from '../lib/proposal-withdrawals.js';
 import { cleanProposalTitle, looksLikeProposal } from '../lib/proposal-title.js';
 import { proposalOverviewTranslationsById } from '../lib/proposal-overview-translations.js';
 import { discussionDeadline, lifecycleLabel, lifecycleStatus, pendingLifecycleEvents, readDiscussionEvidence, type LifecycleEvent, type LifecycleSnapshot } from '../lib/digest-lifecycle.js';
@@ -821,12 +822,14 @@ async function lifecycleDigestTopics(topics: Topic[]): Promise<DigestTopic[]> {
   const enabled = Date.parse(snapshot.enabledAt || '');
   const now = Date.now();
   const due = topics.filter((topic) => discussionDeadline(topic.created_at) >= enabled
-    && discussionDeadline(topic.created_at) <= now && !votingTopics.has(topic.id) && !existing.has(`discussion-ended:${topic.id}`));
+    && discussionDeadline(topic.created_at) <= now && !votingTopics.has(topic.id)
+    && !existing.has(`discussion-ended:${topic.id}`) && !reviewedProposalWithdrawal(String(topic.id), now));
   // Catch a discussion that expired between the last scheduled observation and
   // the 16:00 digest. Bound the extra work to leave time for actual delivery.
   const budgetEnd = now + 12_000;
   for (let offset = 0; offset < due.length && Date.now() < budgetEnd; offset += 4) {
-    const observed = await Promise.allSettled(due.slice(offset, offset + 4).map(async (topic): Promise<LifecycleEvent> => {
+    const batch = due.slice(offset, offset + 4);
+    const observed = await Promise.allSettled(batch.map(async (topic): Promise<LifecycleEvent> => {
       const evidence = await readDiscussionEvidence(topic, snapshot.discussions[String(topic.id)], async (path) => {
         const remaining = budgetEnd - Date.now();
         if (remaining <= 0) throw new Error('Discussion verification time budget exceeded');
@@ -838,9 +841,9 @@ async function lifecycleDigestTopics(topics: Topic[]): Promise<DigestTopic[]> {
       return { id: `discussion-ended:${topic.id}`, topicId: topic.id, kind: 'discussion-ended', likes: evidence.likes,
         occurredAt: new Date(discussionDeadline(topic.created_at)).toISOString(), sourceUrl: topicUrl(topic, 1) };
     }));
-    for (const result of observed) {
+    for (const [index, result] of observed.entries()) {
       if (result.status === 'fulfilled') events.push(result.value);
-      else console.error('Discussion deadline verification deferred', result.reason);
+      else console.error(`Proposal ${batch[index].id}: discussion deadline verification deferred`, result.reason);
     }
   }
   const byId = new Map(topics.map((topic) => [topic.id, topic]));

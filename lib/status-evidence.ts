@@ -29,6 +29,14 @@ function closedVote(
 // than a stable, unauthenticated JSON endpoint. The snapshot is deliberately
 // small, dated, and linked back to the public page so every override is auditable.
 export const voteEvidenceByProposalId: Record<string, ProposalVoting> = {
+  '11258': {
+    ...closedVote('https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330', 68_044_614, 33_900_000, 55.18),
+    metaforoThreadId: '82330',
+    correctionUrl: 'https://talk.nervos.org/t/11258/27',
+    verifiedAt: '2026-12-16T11:57:09.226Z',
+    noteZh: '委员会剔除了关票前已解锁存款对应的 223,998 CKB 赞成票。更正后赞成 37,544,614 CKB，反对 30,500,000 CKB，提案通过。',
+    noteEn: 'The committee excluded 223,998 CKB in Yes votes from a deposit unlocked before the poll closed. The corrected tally is 37,544,614 CKB Yes and 30,500,000 CKB No. The proposal passed.',
+  },
   // User-authorized temporary source: post 19 by zz_tovarishch (2026-11-17).
   // Keep the original Metaforo snapshot unchanged; do not infer from its tally.
   '11089': {

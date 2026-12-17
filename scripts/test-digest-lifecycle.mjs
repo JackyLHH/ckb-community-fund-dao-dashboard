@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
-import { discussionDeadline, discussionLikeCount, lifecycleLabel, lifecycleStatus, pendingLifecycleEvents, readDiscussionEvidence, voteLifecycleEvents } from '../lib/digest-lifecycle.ts';
+import { discussionDeadline, discussionLikeCount, lifecycleLabel, lifecycleStatus, pendingLifecycleEvents, readDiscussionEvidence, reconcileVoteEventCorrection, voteLifecycleEvents } from '../lib/digest-lifecycle.ts';
 
 const createdAt = '2026-10-01T01:23:45.000Z';
 const deadline = discussionDeadline(createdAt);
@@ -65,14 +65,22 @@ const laterOpen = { ...openEvent, occurredAt: new Date(Date.parse(events[1].occu
 assert.deepEqual(pendingLifecycleEvents({ ...snapshot, events: [...events, laterOpen] }, deadline + 864000000).map(e => e.id), [laterOpen.id], 'A later new poll replaces a previous poll result');
 
 const savedSnapshot = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/lifecycle.generated.json', import.meta.url), 'utf8'));
+const keyme = savedSnapshot.events.filter(e => e.id === 'vote-ended:11258:82330');
+assert.equal(keyme.length, 1);
+assert.equal(keyme[0].occurredAt, '2026-12-10T00:08:10.940Z');
+assert.equal(keyme[0].totalVotes, 68044614);
+assert.equal(keyme[0].yesPercent, 55.18);
+assert.equal(keyme[0].correctionUrl, 'https://talk.nervos.org/t/11258/27');
+assert.deepEqual(reconcileVoteEventCorrection({ ...keyme[0], totalVotes: 68268612, yesPercent: 55.32 },
+  { ...keyme[0], occurredAt: '2026-12-16T11:57:09.226Z' }), keyme[0]);
 assert.deepEqual(pendingLifecycleEvents(savedSnapshot).filter(e => e.topicId === 10937).map(e => e.kind), ['vote-ended'], 'CrowdCell sends its final result without its obsolete discussion notification');
 assert.deepEqual(pendingLifecycleEvents({ ...snapshot, events: [events[1], { ...events[0], occurredAt: laterOpen.occurredAt }] }, deadline + 864000000).map(e => e.kind), ['vote-ended'], 'Edited start timestamps must never reopen a closed poll invitation');
 
 // Bundle the real endpoint and renderers, rather than duplicate template logic.
 const bundled = await build({ entryPoints: [new URL('../api/subscription.ts', import.meta.url).pathname],
   bundle: true, platform: 'node', format: 'esm', write: false,
-  footer: { js: 'export { digestMessage, telegramDigestMessages };' } });
-const { GET, digestMessage, telegramDigestMessages } = await import(`data:text/javascript;base64,${Buffer.from(`${bundled.outputFiles[0].text}\n//# sourceURL=ckb-digest-under-test.mjs`).toString('base64')}`);
+  footer: { js: 'export { digestMessage, telegramDigestMessages, lifecycleDigestTopics };' } });
+const { GET, digestMessage, telegramDigestMessages, lifecycleDigestTopics } = await import(`data:text/javascript;base64,${Buffer.from(`${bundled.outputFiles[0].text}\n//# sourceURL=ckb-digest-under-test.mjs`).toString('base64')}`);
 const topic = { id: 999991, slug: 'test', title: '[DIS] Test proposal', posts_count: 1, like_count: 999, created_at: createdAt };
 const topics = [topic, { ...topic, id: 999992 }, { ...topic, id: 999993, created_at: '2026-09-01T00:00:00Z' }];
 const recent = new Date(Date.now() - 3600000).toISOString();
@@ -96,6 +104,7 @@ process.env.TELEGRAM_BOT_TOKEN = 'test-only';
 const subscribers = ['zh', 'en'].map((locale) => ({ id: locale, email: `${locale}@example.test`, locale, status: 'confirmed', unsubscribe_token: 'test', confirmed_at: createdAt }));
 const originalFetch = globalThis.fetch;
 let lease = false, initial = false, failEnglish = false, omitDiscussion = false;
+let twineEvidenceRequests = 0;
 const receipts = new Map();
 const emails = [], telegram = [];
 globalThis.fetch = async (input, init = {}) => {
@@ -116,6 +125,10 @@ globalThis.fetch = async (input, init = {}) => {
       : Response.json(initial ? [] : topics.map((topic) => ({ topic_id: topic.id, posts_count: 1, last_posted_at: createdAt })));
   }
   if (url.host === 'talk.nervos.org' && url.pathname.endsWith('/latest.json')) return Response.json({ topic_list: { topics } });
+  if (url.host === 'talk.nervos.org' && url.pathname === '/t/11228.json') {
+    twineEvidenceRequests += 1;
+    return new Response(null, { status: 404 });
+  }
   if (url.host === 'talk.nervos.org' && url.pathname === '/t/999991.json') return Response.json({ post_stream: { posts: [{ id: 12345, post_number: 1, actions_summary: [] }] } });
   if (url.host === 'raw.githubusercontent.com') return Response.json({ ...snapshot, events: omitDiscussion ? liveEvents.slice(1) : liveEvents });
   if (url.host === 'api.resend.com') {
@@ -135,6 +148,7 @@ try {
   assert.equal(receipts.size, 12, 'Only three current governance events are receipted for each destination');
   assert.match(emails.find((message) => message.to[0] === 'zh@example.test').subject, /3 条进展更新/);
   assert.match(emails.find((message) => message.to[0] === 'en@example.test').subject, /3 proposal updates/);
+  liveEvents[3] = { ...liveEvents[3], totalVotes: 244888700, correctionUrl: keyme[0].correctionUrl };
   const repeated = await GET(request());
   assert.equal((await repeated.json()).updatedProposals, 0, 'Old receipted events must not inflate daily statistics');
   assert.equal(emails.length, 2, 'Delivered events must not be sent again the next day');
@@ -152,6 +166,11 @@ try {
   assert.equal(catchUp.status, 200);
   assert.equal((await catchUp.json()).updatedProposals, 3, 'A deadline after the latest background scan must be checked by the daily digest itself');
   assert.ok(emails.findLast((message) => message.to[0] === 'zh@example.test').html.includes('0 个赞，未达到 30'));
+  const withWithdrawal = await lifecycleDigestTopics([...topics,
+    { ...topic, id: 11228, slug: 'twine', created_at: '2026-11-17T04:51:00Z' }]);
+  assert.ok(withWithdrawal.some(item => item.lifecycleEvent?.id === 'discussion-ended:999991'));
+  assert.ok(withWithdrawal.every(item => item.topic.id !== 11228));
+  assert.equal(twineEvidenceRequests, 0, 'Reviewed withdrawal must skip deadline catch-up');
   omitDiscussion = false;
   lease = true;
   assert.equal((await (await GET(request())).json()).skipped, 'already_running');

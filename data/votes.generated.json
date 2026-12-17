@@ -85,15 +85,19 @@
     },
     "11258": {
       "url": "https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330",
-      "totalVotes": 68268612,
+      "totalVotes": 68044614,
       "minimumVotes": 33900000,
-      "yesPercent": 55.32,
+      "yesPercent": 55.18,
       "passPercent": 51,
       "closed": true,
       "status": "approved",
-      "verifiedAt": "2026-12-10T00:08:10.940Z",
+      "verifiedAt": "2026-12-16T11:57:09.226Z",
       "openedAt": "2026-12-02T03:22:21.000Z",
-      "closedAt": "2026-12-10T00:08:10.940Z"
+      "closedAt": "2026-12-10T00:08:10.940Z",
+      "metaforoThreadId": "82330",
+      "correctionUrl": "https://talk.nervos.org/t/11258/27",
+      "noteZh": "委员会剔除了关票前已解锁存款对应的 223,998 CKB 赞成票。更正后赞成 37,544,614 CKB，反对 30,500,000 CKB，提案通过。",
+      "noteEn": "The committee excluded 223,998 CKB in Yes votes from a deposit unlocked before the poll closed. The corrected tally is 37,544,614 CKB Yes and 30,500,000 CKB No. The proposal passed."
     },
     "11447": {
       "url": "https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449",
