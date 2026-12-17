@@ -107,8 +107,8 @@
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-17T21:38:22.866Z",
-      "closesAt": "2026-12-23T00:00:22.866Z",
+      "verifiedAt": "2026-12-17T22:37:50.846Z",
+      "closesAt": "2026-12-23T00:00:50.846Z",
       "openedAt": "2026-12-14T23:57:10.000Z"
     },
     "11454": {
@@ -119,8 +119,8 @@
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-17T21:38:19.416Z",
-      "closesAt": "2026-12-25T00:00:19.416Z",
+      "verifiedAt": "2026-12-17T22:37:47.908Z",
+      "closesAt": "2026-12-25T00:00:47.908Z",
       "openedAt": "2026-12-17T15:21:26.000Z"
     }
   }
