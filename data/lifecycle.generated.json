@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-17T16:08:09.834Z",
+  "checkedAt": "2026-12-20T13:23:17.223Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -334,6 +334,23 @@
         "issues": {
           "qwin_daline": "activity-unavailable"
         }
+      }
+    },
+    "11523": {
+      "postId": 28510,
+      "seenBeforeDeadline": [],
+      "timestamps": {},
+      "orderedUsers": [],
+      "verification": {
+        "status": "open",
+        "checkedAt": "2026-12-20T13:23:14.775Z",
+        "deadline": "2026-12-27T12:43:53.624Z",
+        "currentLikes": 0,
+        "listComplete": true,
+        "confirmedBefore": 0,
+        "confirmedAfter": 0,
+        "unresolvedUsers": [],
+        "issues": {}
       }
     }
   }
