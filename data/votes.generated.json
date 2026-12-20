@@ -101,26 +101,26 @@
     },
     "11447": {
       "url": "https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449",
-      "totalVotes": 37080866,
+      "totalVotes": 115477942,
       "minimumVotes": 16900914,
-      "yesPercent": 100,
+      "yesPercent": 32.11,
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-20T14:56:57.774Z",
-      "closesAt": "2026-12-23T00:00:57.774Z",
+      "verifiedAt": "2026-12-20T15:53:17.106Z",
+      "closesAt": "2026-12-23T00:00:17.106Z",
       "openedAt": "2026-12-14T23:57:10.000Z"
     },
     "11454": {
       "url": "https://dao.ckb.community/thread/vot-ckautomata-automated-nervos-dao-compensation-harvesting-82478",
-      "totalVotes": 26745631,
+      "totalVotes": 105142707,
       "minimumVotes": 13938907,
-      "yesPercent": 95.18,
+      "yesPercent": 24.21,
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-20T14:56:54.780Z",
-      "closesAt": "2026-12-25T00:00:54.780Z",
+      "verifiedAt": "2026-12-20T15:53:20.206Z",
+      "closesAt": "2026-12-25T00:00:20.206Z",
       "openedAt": "2026-12-17T15:21:26.000Z"
     }
   }
