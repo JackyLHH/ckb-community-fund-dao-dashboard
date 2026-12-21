@@ -44,6 +44,39 @@ assert.equal(before.overview.milestones[1].descriptionZh, '显示在活动中 pa
 assert.equal(proposalOverridesById['10739'].budgetLabel, '$5,000');
 assert.equal(applyProposalMilestoneCorrections({ id: 'unknown' }).id, 'unknown');
 
+const ryptoSource = {
+  id: '11523',
+  budgetLabel: '$6,000',
+  status: 'discussion',
+  updates: [],
+  overview: {
+    objective: 'Forum source overview',
+    milestones: [
+      { title: 'Phase 1 of this campaign', description: 'Historical recap' },
+      { title: 'Phase 2 will build on the audience', description: 'Proposal overview', budget: '$6,000' },
+    ],
+  },
+};
+const rypto = applyProposalMilestoneCorrections(ryptoSource);
+const ryptoMilestones = rypto.overview.milestones;
+assert.deepEqual(ryptoMilestones.map(({ titleEn, titleZh, budget }) => [titleEn, titleZh, budget]), [
+  ['Month 1 (December 2026)', '第 1 个月（2026 年 12 月）', '$1,500'],
+  ['Month 2 (January 2027)', '第 2 个月（2027 年 1 月）', '$1,500'],
+  ['Month 3 (February 2027)', '第 3 个月（2027 年 2 月）', '$1,500'],
+  ['Month 4 (March 2027)', '第 4 个月（2027 年 3 月）', '$1,500'],
+]);
+assert.ok(ryptoMilestones.every(({ description, descriptionZh }) => description && descriptionZh));
+assert.match(ryptoMilestones[3].description, /campaign summary/);
+assert.match(ryptoMilestones[3].descriptionZh, /活动总结/);
+assert.deepEqual({ ...rypto, overview: ryptoSource.overview }, ryptoSource);
+assert.equal(rypto.overview.objective, ryptoSource.overview.objective);
+assert.equal(ryptoSource.overview.milestones.length, 2);
+assert.deepEqual(
+  reviewedDetailCache(ryptoSource, proposalOverridesById['11523']).overview.milestones,
+  ryptoMilestones,
+);
+assert.equal(proposalOverridesById['10364'].overview.milestones[0].budget, '$1,125');
+
 const twineSource = { id: '11228', budgetLabel: '$12,000', status: 'discussion', updates: [{ url: 'source' }], overview: { objective: 'Forum source overview', milestones: [{ title: 'M1', description: 'Live roadmap', budget: '$2,400' }] } };
 const twine = applyProposalObjectiveOverride(twineSource);
 assert.equal(twine.overview.milestones, twineSource.overview.milestones, 'An objective correction preserves the original roadmap');

@@ -49,6 +49,43 @@ export type ProposalOverride = {
 };
 
 export const proposalOverridesById: Record<string, ProposalOverride> = {
+  // Rypto Phase 2's Deliverables & Milestones table: https://talk.nervos.org/t/11523/1
+  '11523': {
+    overviewMilestones: [
+      {
+        title: 'Month 1 (December 2026)',
+        titleEn: 'Month 1 (December 2026)',
+        titleZh: '第 1 个月（2026 年 12 月）',
+        description: 'Publish about 8–10 short videos and 2 written posts or threads, hold 1 AMA or X Space, and submit content links and analytics.',
+        descriptionZh: '发布约 8–10 条短视频和 2 篇文章或长帖，举办 1 场 AMA 或 X Space，并提交内容链接及数据分析。',
+        budget: '$1,500',
+      },
+      {
+        title: 'Month 2 (January 2027)',
+        titleEn: 'Month 2 (January 2027)',
+        titleZh: '第 2 个月（2027 年 1 月）',
+        description: 'Publish about 8–10 short videos and 2 written posts or threads, hold 1 AMA or X Space, and submit content links and analytics.',
+        descriptionZh: '发布约 8–10 条短视频和 2 篇文章或长帖，举办 1 场 AMA 或 X Space，并提交内容链接及数据分析。',
+        budget: '$1,500',
+      },
+      {
+        title: 'Month 3 (February 2027)',
+        titleEn: 'Month 3 (February 2027)',
+        titleZh: '第 3 个月（2027 年 2 月）',
+        description: 'Publish about 8–10 short videos and 2 written posts or threads, hold 1 AMA or X Space, and submit content links and analytics.',
+        descriptionZh: '发布约 8–10 条短视频和 2 篇文章或长帖，举办 1 场 AMA 或 X Space，并提交内容链接及数据分析。',
+        budget: '$1,500',
+      },
+      {
+        title: 'Month 4 (March 2027)',
+        titleEn: 'Month 4 (March 2027)',
+        titleZh: '第 4 个月（2027 年 3 月）',
+        description: 'Publish about 8–10 short videos and 2 written posts or threads, hold 1 AMA or X Space, and submit content links, analytics, and a campaign summary.',
+        descriptionZh: '发布约 8–10 条短视频和 2 篇文章或长帖，举办 1 场 AMA 或 X Space，并提交内容链接、数据分析和活动总结。',
+        budget: '$1,500',
+      },
+    ],
+  },
   // QuotaCell's proposed development plan and staged payments: https://talk.nervos.org/t/11447/1
   '11447': {
     budgetLabel: '$7,000',
