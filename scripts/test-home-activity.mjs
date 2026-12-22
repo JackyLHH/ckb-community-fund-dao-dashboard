@@ -21,6 +21,7 @@ const bundled = await build({
       import { dataset } from '@/lib/proposals';
       export function useLiveDataset() { return { state: 'live', data: { ...dataset, proposals: [{
         ...dataset.proposals[0], id: 'unverified-vote', status: 'discussion', statusTags: [],
+        updatedAt: '2026-12-21T16:30:11.834Z',
         voting: { status: globalThis.__homeVoteStatus, url: 'https://example.com/vote' },
       }] } }; }
     ` }));
@@ -34,7 +35,9 @@ try {
     globalThis.__homeVoteStatus = 'unknown';
     const unknown = compiled.exports.render();
     assert.match(unknown, /project\?id=unverified-vote/);
-    assert.match(unknown, /<time /);
+    const expectedDate = locale === 'en' ? 'Dec 22, 2026' : '2026年12月22日';
+    assert.ok(unknown.includes(`<time dateTime="2026-12-21T16:30:11.834Z">${expectedDate}</time>`),
+      'Proposal activity displays the Beijing date and preserves the exact source timestamp');
     assert.doesNotMatch(unknown.match(/<a href="\/project\?id=unverified-vote"[\s\S]*?<\/a>/)[0], /size-2 rounded-full|undefined| · /, 'Unverified votes render without a status dot or dangling separator');
     globalThis.__homeVoteStatus = 'active';
     const active = compiled.exports.render();

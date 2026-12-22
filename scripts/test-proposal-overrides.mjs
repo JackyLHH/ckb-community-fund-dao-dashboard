@@ -94,13 +94,29 @@ const crowdCellRoadmap = [
   ['M3: Creator tooling and first real campaigns', 600, '移动端问答', '移动端质量测试'],
   ['M4: Keeper tip, pledge window and early finalization', 800, '显示在活动中 page.', '并在活动页面展示'],
 ];
+const crowdCellReply = {
+  url: 'https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/27',
+  author: 'Ayoub_Lesfer',
+  date: '2026-12-21T16:30:11.834Z',
+};
+const unreviewedReply = { ...crowdCellReply, title: 'CrowdCell update', titleZh: '目前，我们已经解决了并发质押的问题' };
+const earlierCrowdCellUpdate = { url: crowdCellReply.url.replace(/27$/, '25'), title: 'Earlier progress report' };
 const oldCrowdCell = {
-  id: '10937', status: 'executing', budgetLabel: '$5,000', updates: [],
+  id: '10937', status: 'executing', budgetLabel: '$5,000', updates: [earlierCrowdCellUpdate, unreviewedReply],
   overview: { milestones: crowdCellRoadmap.map(([title, budget, descriptionZh], index) => ({
     title, budget, descriptionZh, descriptionEn: `English source ${index}`,
   })) },
 };
 const refreshed = reviewedDetailCache(oldCrowdCell, proposalOverridesById['10937']);
+assert.equal(refreshed.updates.length, 2, 'A reviewed title replaces the cached update at the same source URL');
+assert.equal(refreshed.updates[0], earlierCrowdCellUpdate);
+assert.deepEqual(refreshed.updates[1], {
+  ...crowdCellReply,
+  title: 'Concurrent pledge retry is live, and a two-wallet test passed on testnet',
+  titleEn: 'Concurrent pledge retry is live, and a two-wallet test passed on testnet',
+  titleZh: '并发认捐重试功能已上线，双钱包测试已在测试网通过',
+});
+assert.equal(oldCrowdCell.updates[1], unreviewedReply);
 const correctedRoadmap = refreshed.overview.milestones;
 crowdCellRoadmap.forEach(([, , stale, expected], index) => {
   assert.ok(correctedRoadmap[index].descriptionZh.includes(expected));

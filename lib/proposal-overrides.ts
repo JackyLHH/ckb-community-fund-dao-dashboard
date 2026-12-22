@@ -251,6 +251,16 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
     ],
   },
   '10937': {
+    updates: [
+      {
+        title: 'Concurrent pledge retry is live, and a two-wallet test passed on testnet',
+        titleEn: 'Concurrent pledge retry is live, and a two-wallet test passed on testnet',
+        titleZh: '并发认捐重试功能已上线，双钱包测试已在测试网通过',
+        date: '2026-12-21T16:30:11.834Z',
+        url: 'https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/27',
+        author: 'Ayoub_Lesfer',
+      },
+    ],
     milestoneTitleZhByTitle: {
       'M0: Trustless finalization, rebrand, landing page (delivered)': 'M0：免信任结算、品牌更新与项目介绍页（已交付）',
     },
