@@ -324,7 +324,7 @@ export function formatDate(value: string, locale = 'zh-CN') {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-    timeZone: 'UTC',
+    timeZone: 'Asia/Shanghai',
   }).format(new Date(value));
 }
 
