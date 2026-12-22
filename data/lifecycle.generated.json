@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-22T00:38:27.678Z",
+  "checkedAt": "2026-12-22T05:52:56.147Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -347,7 +347,8 @@
         "truthixify",
         "jm9k",
         "jackylhh",
-        "tdndo"
+        "tdndo",
+        "lusocryptolabs"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -358,7 +359,8 @@
         "truthixify": "2026-12-20T22:59:02.000Z",
         "jm9k": "2026-12-21T04:20:27.000Z",
         "jackylhh": "2026-12-21T07:40:15.000Z",
-        "tdndo": "2026-12-22T00:37:29.000Z"
+        "tdndo": "2026-12-22T00:37:29.000Z",
+        "lusocryptolabs": "2026-12-22T05:16:40.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -369,15 +371,16 @@
         "truthixify",
         "jm9k",
         "jackylhh",
-        "tdndo"
+        "tdndo",
+        "lusocryptolabs"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-22T00:38:24.986Z",
+        "checkedAt": "2026-12-22T05:52:53.329Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 9,
+        "currentLikes": 10,
         "listComplete": true,
-        "confirmedBefore": 9,
+        "confirmedBefore": 10,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
