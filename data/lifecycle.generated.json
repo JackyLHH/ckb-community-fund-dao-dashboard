@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-23T00:13:29.776Z",
+  "checkedAt": "2026-12-23T01:08:02.646Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -362,7 +362,8 @@
         "psawyerberlin",
         "broihan",
         "neon.bit",
-        "guillaume_richez"
+        "guillaume_richez",
+        "tea"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -378,7 +379,8 @@
         "psawyerberlin": "2026-12-22T08:50:33.000Z",
         "broihan": "2026-12-22T11:26:15.000Z",
         "neon.bit": "2026-12-22T17:08:26.000Z",
-        "guillaume_richez": "2026-12-22T21:24:45.000Z"
+        "guillaume_richez": "2026-12-22T21:24:45.000Z",
+        "tea": "2026-12-23T00:24:04.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -394,15 +396,16 @@
         "psawyerberlin",
         "broihan",
         "neon.bit",
-        "guillaume_richez"
+        "guillaume_richez",
+        "tea"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-22T21:53:12.309Z",
+        "checkedAt": "2026-12-23T01:07:59.821Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 14,
+        "currentLikes": 15,
         "listComplete": true,
-        "confirmedBefore": 14,
+        "confirmedBefore": 15,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
