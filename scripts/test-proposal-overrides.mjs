@@ -101,14 +101,23 @@ const crowdCellReply = {
 };
 const unreviewedReply = { ...crowdCellReply, title: 'CrowdCell update', titleZh: '目前，我们已经解决了并发质押的问题' };
 const earlierCrowdCellUpdate = { url: crowdCellReply.url.replace(/27$/, '25'), title: 'Earlier progress report' };
+const crowdCellM3Title = '[Status Update] M3: most of it is live, and I’m looking for campaigns';
+const crowdCellM3Reply = {
+  url: crowdCellReply.url.replace(/27$/, '28'),
+  author: crowdCellReply.author,
+  date: '2026-12-22T11:04:38.047Z',
+  title: crowdCellM3Title,
+  titleEn: crowdCellM3Title,
+  titleZh: '[状态更新] M3：大部分已上线，我正在寻找推广活动',
+};
 const oldCrowdCell = {
-  id: '10937', status: 'executing', budgetLabel: '$5,000', updates: [earlierCrowdCellUpdate, unreviewedReply],
+  id: '10937', status: 'executing', budgetLabel: '$5,000', updates: [earlierCrowdCellUpdate, unreviewedReply, crowdCellM3Reply],
   overview: { milestones: crowdCellRoadmap.map(([title, budget, descriptionZh], index) => ({
     title, budget, descriptionZh, descriptionEn: `English source ${index}`,
   })) },
 };
 const refreshed = reviewedDetailCache(oldCrowdCell, proposalOverridesById['10937']);
-assert.equal(refreshed.updates.length, 2, 'A reviewed title replaces the cached update at the same source URL');
+assert.equal(refreshed.updates.length, 3, 'A reviewed title replaces the cached update at the same source URL');
 assert.equal(refreshed.updates[0], earlierCrowdCellUpdate);
 assert.deepEqual(refreshed.updates[1], {
   ...crowdCellReply,
@@ -117,6 +126,12 @@ assert.deepEqual(refreshed.updates[1], {
   titleZh: '并发认捐重试功能已上线，双钱包测试已在测试网通过',
 });
 assert.equal(oldCrowdCell.updates[1], unreviewedReply);
+assert.deepEqual(refreshed.updates[2], {
+  ...crowdCellM3Reply,
+  titleZh: 'M3 进展：大部分功能已在测试网上线，正在征集众筹项目',
+});
+assert.equal(oldCrowdCell.updates[2], crowdCellM3Reply);
+
 const correctedRoadmap = refreshed.overview.milestones;
 crowdCellRoadmap.forEach(([, , stale, expected], index) => {
   assert.ok(correctedRoadmap[index].descriptionZh.includes(expected));
