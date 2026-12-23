@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-22T21:53:15.278Z",
+  "checkedAt": "2026-12-23T00:13:29.776Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -217,6 +217,16 @@
       "kind": "vote-started",
       "occurredAt": "2026-12-17T15:21:26.000Z",
       "sourceUrl": "https://dao.ckb.community/thread/vot-ckautomata-automated-nervos-dao-compensation-harvesting-82478"
+    },
+    {
+      "id": "vote-ended:11447:82449",
+      "topicId": 11447,
+      "kind": "vote-ended",
+      "occurredAt": "2026-12-23T00:13:22.152Z",
+      "sourceUrl": "https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449",
+      "totalVotes": 125030832,
+      "yesPercent": 32.5,
+      "approved": false
     }
   ],
   "discussions": {
