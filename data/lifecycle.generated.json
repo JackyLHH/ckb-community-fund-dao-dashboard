@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T13:52:53.010Z",
+  "checkedAt": "2026-12-24T14:53:07.863Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -374,7 +374,8 @@
         "ticoworld",
         "fillmyckbag",
         "makeitcount2001",
-        "astro"
+        "astro",
+        "tiago_morcego"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -402,7 +403,8 @@
         "divyank_bhardwaj": "2026-12-24T06:04:05.000Z",
         "fillmyckbag": "2026-12-24T07:02:59.000Z",
         "makeitcount2001": "2026-12-24T12:21:06.000Z",
-        "astro": "2026-12-24T13:22:16.000Z"
+        "astro": "2026-12-24T13:22:16.000Z",
+        "tiago_morcego": "2026-12-24T14:15:26.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -430,15 +432,16 @@
         "ticoworld",
         "fillmyckbag",
         "makeitcount2001",
-        "astro"
+        "astro",
+        "tiago_morcego"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T13:52:49.928Z",
+        "checkedAt": "2026-12-24T14:53:04.442Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 26,
+        "currentLikes": 27,
         "listComplete": true,
-        "confirmedBefore": 26,
+        "confirmedBefore": 27,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
