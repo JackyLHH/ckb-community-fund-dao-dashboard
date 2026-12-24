@@ -141,6 +141,34 @@ try{
  await replay(11262,'Fidelcoder',[grantAnswers],'2026-11-26T08:00:00Z','2026-11-27T08:00:00Z',[]);
  const fiberReplay=await replay(11051,'Code3ks',[fibernuts],'2026-11-27T08:00:00Z','2026-11-28T08:00:00Z',[15]);
  assert.deepEqual(fiberReplay[0].updateCategory,m1);
+ const ckAutomataFix = {
+  post_number:11, username:'Hallab', created_at:'2026-12-23T12:57:22.380Z',
+  cooked:'<p>I’ve now fixed the error, also sent you the details you required, we can now test the scheduled payment through CSR on testnet. Thank you</p>',
+ };
+ const ckAutomataSlug = 'dis-ckautomata-automated-nervos-dao-compensation-harvesting';
+ const ckAutomataSource = 'https://talk.nervos.org/t/' + ckAutomataSlug + '/11454/11';
+ const ckAutomataTopic = {id:11454,slug:ckAutomataSlug,title:'[DIS] CKAutomata',created_at:'2026-12-10T10:09:14Z',last_posted_at:ckAutomataFix.created_at,posts_count:11};
+ const ckAutomataPrevious = {topic_id:11454,posts_count:7,last_posted_at:'2026-12-23T08:22:00Z'};
+ const ckAutomataCutoff = Date.parse('2026-12-23T08:22:00Z');
+ const ckAutomataPosts = [
+  {post_number:1,username:'Hallab',cooked:'<p>Original proposal</p>'},
+  {post_number:9,username:'other',created_at:'2026-12-23T10:00:00Z',cooked:'<p>We deployed the CSR testnet service.</p>'},
+  {post_number:10,username:'Hallab',created_at:'2026-12-23T11:00:00Z',cooked:'<p>I’m still working on the fix. We will test the scheduled payment on testnet.</p>'},
+  ckAutomataFix,
+ ];
+ selectedSource={highest_post_number:11,post_stream:{posts:ckAutomataPosts}};
+ const ckAutomataUpdates = await api.buildProgressDigestTopics(ckAutomataTopic,ckAutomataPrevious,ckAutomataCutoff);
+ assert.deepEqual(ckAutomataUpdates.map(item=>item.latestPostNumber),[11]);
+ assert.deepEqual(ckAutomataUpdates[0].updateCategory,{kind:'general'});
+ assert.equal(proposalOverridesById['11454'].updates[0].url,ckAutomataSource);
+ for (const locale of ['zh','en']) {
+  const mail = api.digestMessage(locale,[],ckAutomataUpdates,'https://offline.example/unsubscribe');
+  const telegram = api.telegramDigestMessages(locale,[],ckAutomataUpdates).join('\n');
+  for (const content of [mail.html,mail.text,telegram]) assert.ok(content.includes(ckAutomataSource));
+ }
+ assert.deepEqual(await api.buildProgressDigestTopics(ckAutomataTopic,{...ckAutomataPrevious,last_posted_at:ckAutomataFix.created_at},ckAutomataCutoff),[]);
+ selectedSource={highest_post_number:11,post_stream:{posts:[...ckAutomataPosts.slice(0,-1),{...ckAutomataFix,username:'other'}]}};
+ assert.deepEqual(await api.buildProgressDigestTopics(ckAutomataTopic,ckAutomataPrevious,ckAutomataCutoff),[]);
  assert.equal(sends,0);
 }finally{globalThis.fetch=oldFetch;}
 console.log('Validated shared observed-work eligibility, Twine #16/#17 exclusion, author-owned bilingual Cellula #23, RIVET delivery and historical digest replay (offline, zero sends/state writes).');

@@ -46,28 +46,33 @@ assert.equal(applyProposalMilestoneCorrections({ id: 'unknown' }).id, 'unknown')
 
 const ryptoSource = {
   id: '11523',
-  budgetLabel: '$6,000',
+  budgetLabel: '$7,125',
   status: 'discussion',
   updates: [],
   overview: {
     objective: 'Forum source overview',
     milestones: [
       { title: 'Phase 1 of this campaign', description: 'Historical recap' },
-      { title: 'Phase 2 will build on the audience', description: 'Proposal overview', budget: '$6,000' },
+      { title: 'Phase 2 will build on the audience', description: 'Proposal overview', budget: '$7,125' },
     ],
   },
 };
 const rypto = applyProposalMilestoneCorrections(ryptoSource);
 const ryptoMilestones = rypto.overview.milestones;
 assert.deepEqual(ryptoMilestones.map(({ titleEn, titleZh, budget }) => [titleEn, titleZh, budget]), [
-  ['Month 1 (December 2026)', '第 1 个月（2026 年 12 月）', '$1,500'],
-  ['Month 2 (January 2027)', '第 2 个月（2027 年 1 月）', '$1,500'],
-  ['Month 3 (February 2027)', '第 3 个月（2027 年 2 月）', '$1,500'],
-  ['Month 4 (March 2027)', '第 4 个月（2027 年 3 月）', '$1,500'],
+  ['Transition month (December 2026)', '过渡月（2026 年 12 月）', '$1,125'],
+  ['Month 1 (January 2027)', '第 1 个月（2027 年 1 月）', '$1,500'],
+  ['Month 2 (February 2027)', '第 2 个月（2027 年 2 月）', '$1,500'],
+  ['Month 3 (March 2027)', '第 3 个月（2027 年 3 月）', '$1,500'],
+  ['Month 4 (April 2027)', '第 4 个月（2027 年 4 月）', '$1,500'],
 ]);
 assert.ok(ryptoMilestones.every(({ description, descriptionZh }) => description && descriptionZh));
-assert.match(ryptoMilestones[3].description, /campaign summary/);
-assert.match(ryptoMilestones[3].descriptionZh, /活动总结/);
+assert.match(ryptoMilestones[0].description, /Phase 1/);
+assert.doesNotMatch(ryptoMilestones[0].description, /AMA|written posts/);
+assert.doesNotMatch(ryptoMilestones[3].description, /campaign summary/);
+assert.match(ryptoMilestones[4].description, /campaign summary/);
+assert.match(ryptoMilestones[4].descriptionZh, /活动总结/);
+assert.equal(ryptoMilestones.reduce((total, { budget }) => total + Number(budget.replace(/[^0-9]/g, '')), 0), 7125);
 assert.deepEqual({ ...rypto, overview: ryptoSource.overview }, ryptoSource);
 assert.equal(rypto.overview.objective, ryptoSource.overview.objective);
 assert.equal(ryptoSource.overview.milestones.length, 2);

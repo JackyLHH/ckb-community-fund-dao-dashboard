@@ -359,7 +359,15 @@ async function buildProgressDigestTopics(topic: Topic, previous: TopicState, cut
     const firstPost = posts.find((post) => post.post_number === 1) ?? posts[0];
     const firstText = stripForumHtml(firstPost?.cooked);
     const base = await buildDigestTopic(topic, previous, posts);
-    return progressUpdatePosts(posts, previous, cutoffMs).map((post) => ({
+    const reviewedUpdates = proposalOverridesById[String(topic.id)]?.updates ?? [];
+    // Reviewed entries can satisfy content eligibility after the normal author and time checks.
+    const progress = progressUpdatePosts(posts, previous, cutoffMs, (post) => reviewedUpdates.some((update) =>
+      update.includeInDigest
+      && update.url === topicUrl(topic, post.post_number)
+      && update.author === post.username
+      && update.date === post.created_at,
+    ));
+    return progress.map((post) => ({
       ...base,
       proposer: firstPost?.username ?? base.proposer,
       budget: base.budget ?? extractProposalBudget(firstText),

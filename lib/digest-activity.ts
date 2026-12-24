@@ -275,6 +275,7 @@ export function progressUpdatePosts(
   posts: DigestActivityPost[],
   previous: DigestActivityState,
   cutoffMs: number,
+  isReviewedUpdate?: (post: DigestActivityPost) => boolean,
 ) {
   const firstPost = posts.find((post) => post.post_number === 1) ?? posts[0];
   const proposer = firstPost?.username.trim().toLocaleLowerCase();
@@ -291,7 +292,7 @@ export function progressUpdatePosts(
       const createdAt = timestamp(post.created_at);
       return Number.isFinite(createdAt)
         && createdAt > afterMs
-        && isMeaningfulProgressUpdate(post.cooked);
+        && (isMeaningfulProgressUpdate(post.cooked) || isReviewedUpdate?.(post));
     })
     .sort((left, right) => left.post_number - right.post_number)
     .map(post => {
