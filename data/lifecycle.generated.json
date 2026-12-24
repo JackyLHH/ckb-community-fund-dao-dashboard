@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T01:38:24.374Z",
+  "checkedAt": "2026-12-24T02:02:23.905Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -368,7 +368,8 @@
         "endtimes",
         "ajay",
         "blimp",
-        "wyltek"
+        "wyltek",
+        "silenceport"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -390,7 +391,8 @@
         "endtimes": "2026-12-23T18:06:51.000Z",
         "ajay": "2026-12-23T19:53:18.000Z",
         "blimp": "2026-12-23T23:53:55.000Z",
-        "wyltek": "2026-12-24T01:07:15.000Z"
+        "wyltek": "2026-12-24T01:07:15.000Z",
+        "silenceport": "2026-12-24T01:58:17.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -412,15 +414,16 @@
         "endtimes",
         "ajay",
         "blimp",
-        "wyltek"
+        "wyltek",
+        "silenceport"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T01:38:21.875Z",
+        "checkedAt": "2026-12-24T02:02:21.315Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 20,
+        "currentLikes": 21,
         "listComplete": true,
-        "confirmedBefore": 20,
+        "confirmedBefore": 21,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
