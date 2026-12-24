@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-23T20:38:01.984Z",
+  "checkedAt": "2026-12-24T00:37:55.567Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -366,7 +366,8 @@
         "tea",
         "aboul",
         "endtimes",
-        "ajay"
+        "ajay",
+        "blimp"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -386,7 +387,8 @@
         "tea": "2026-12-23T00:24:04.000Z",
         "aboul": "2026-12-23T11:21:33.000Z",
         "endtimes": "2026-12-23T18:06:51.000Z",
-        "ajay": "2026-12-23T19:53:18.000Z"
+        "ajay": "2026-12-23T19:53:18.000Z",
+        "blimp": "2026-12-23T23:53:55.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -406,15 +408,16 @@
         "tea",
         "aboul",
         "endtimes",
-        "ajay"
+        "ajay",
+        "blimp"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-23T20:37:58.510Z",
+        "checkedAt": "2026-12-24T00:37:53.119Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 18,
+        "currentLikes": 19,
         "listComplete": true,
-        "confirmedBefore": 18,
+        "confirmedBefore": 19,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
