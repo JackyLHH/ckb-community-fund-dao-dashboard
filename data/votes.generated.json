@@ -113,14 +113,14 @@
     },
     "11454": {
       "url": "https://dao.ckb.community/thread/vot-ckautomata-automated-nervos-dao-compensation-harvesting-82478",
-      "totalVotes": 187556099,
+      "totalVotes": 192556099,
       "minimumVotes": 13938907,
-      "yesPercent": 41.52,
+      "yesPercent": 43.04,
       "passPercent": 51,
       "closed": false,
       "status": "active",
-      "verifiedAt": "2026-12-24T19:37:52.717Z",
-      "closesAt": "2026-12-25T00:00:52.717Z",
+      "verifiedAt": "2026-12-24T20:37:55.449Z",
+      "closesAt": "2026-12-25T00:00:55.449Z",
       "openedAt": "2026-12-17T15:21:26.000Z"
     }
   }
