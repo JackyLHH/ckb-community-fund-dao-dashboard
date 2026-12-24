@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T15:53:02.280Z",
+  "checkedAt": "2026-12-24T17:37:51.717Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -452,16 +452,22 @@
     },
     "11585": {
       "postId": 28692,
-      "seenBeforeDeadline": [],
-      "timestamps": {},
-      "orderedUsers": [],
+      "seenBeforeDeadline": [
+        "ophiuchus"
+      ],
+      "timestamps": {
+        "ophiuchus": "2026-12-24T16:53:18.000Z"
+      },
+      "orderedUsers": [
+        "ophiuchus"
+      ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T15:52:58.892Z",
+        "checkedAt": "2026-12-24T17:37:48.214Z",
         "deadline": "2026-12-31T14:55:05.975Z",
-        "currentLikes": 0,
+        "currentLikes": 1,
         "listComplete": true,
-        "confirmedBefore": 0,
+        "confirmedBefore": 1,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
