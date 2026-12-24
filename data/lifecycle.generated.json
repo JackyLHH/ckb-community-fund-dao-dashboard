@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T06:53:07.960Z",
+  "checkedAt": "2026-12-24T07:52:59.855Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -371,7 +371,8 @@
         "wyltek",
         "silenceport",
         "divyank_bhardwaj",
-        "ticoworld"
+        "ticoworld",
+        "fillmyckbag"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -396,7 +397,8 @@
         "wyltek": "2026-12-24T01:07:15.000Z",
         "silenceport": "2026-12-24T01:58:17.000Z",
         "ticoworld": "2026-12-24T06:17:14.000Z",
-        "divyank_bhardwaj": "2026-12-24T06:04:05.000Z"
+        "divyank_bhardwaj": "2026-12-24T06:04:05.000Z",
+        "fillmyckbag": "2026-12-24T07:02:59.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -421,15 +423,16 @@
         "wyltek",
         "silenceport",
         "divyank_bhardwaj",
-        "ticoworld"
+        "ticoworld",
+        "fillmyckbag"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T06:53:05.478Z",
+        "checkedAt": "2026-12-24T07:52:57.134Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 23,
+        "currentLikes": 24,
         "listComplete": true,
-        "confirmedBefore": 23,
+        "confirmedBefore": 24,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
