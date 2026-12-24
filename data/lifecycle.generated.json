@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T14:53:07.863Z",
+  "checkedAt": "2026-12-24T15:53:02.280Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -375,7 +375,8 @@
         "fillmyckbag",
         "makeitcount2001",
         "astro",
-        "tiago_morcego"
+        "tiago_morcego",
+        "themurphbaht"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -404,7 +405,8 @@
         "fillmyckbag": "2026-12-24T07:02:59.000Z",
         "makeitcount2001": "2026-12-24T12:21:06.000Z",
         "astro": "2026-12-24T13:22:16.000Z",
-        "tiago_morcego": "2026-12-24T14:15:26.000Z"
+        "tiago_morcego": "2026-12-24T14:15:26.000Z",
+        "themurphbaht": "2026-12-24T15:20:32.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -433,15 +435,33 @@
         "fillmyckbag",
         "makeitcount2001",
         "astro",
-        "tiago_morcego"
+        "tiago_morcego",
+        "themurphbaht"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T14:53:04.442Z",
+        "checkedAt": "2026-12-24T15:52:58.892Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 27,
+        "currentLikes": 28,
         "listComplete": true,
-        "confirmedBefore": 27,
+        "confirmedBefore": 28,
+        "confirmedAfter": 0,
+        "unresolvedUsers": [],
+        "issues": {}
+      }
+    },
+    "11585": {
+      "postId": 28692,
+      "seenBeforeDeadline": [],
+      "timestamps": {},
+      "orderedUsers": [],
+      "verification": {
+        "status": "open",
+        "checkedAt": "2026-12-24T15:52:58.892Z",
+        "deadline": "2026-12-31T14:55:05.975Z",
+        "currentLikes": 0,
+        "listComplete": true,
+        "confirmedBefore": 0,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
