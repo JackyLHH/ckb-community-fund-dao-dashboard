@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-24T19:37:57.292Z",
+  "checkedAt": "2026-12-25T00:37:55.620Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -227,6 +227,16 @@
       "totalVotes": 125030832,
       "yesPercent": 32.5,
       "approved": false
+    },
+    {
+      "id": "vote-ended:11454:82478",
+      "topicId": 11454,
+      "kind": "vote-ended",
+      "occurredAt": "2026-12-25T00:37:51.643Z",
+      "sourceUrl": "https://dao.ckb.community/thread/vot-ckautomata-automated-nervos-dao-compensation-harvesting-82478",
+      "totalVotes": 225526731,
+      "yesPercent": 51.36,
+      "approved": true
     }
   ],
   "discussions": {
