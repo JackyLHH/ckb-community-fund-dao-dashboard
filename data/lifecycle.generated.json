@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-25T06:52:50.085Z",
+  "checkedAt": "2026-12-25T08:52:42.528Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -389,7 +389,8 @@
         "themurphbaht",
         "dondara",
         "mobious",
-        "raja"
+        "raja",
+        "daniel_kran"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -452,15 +453,16 @@
         "themurphbaht",
         "dondara",
         "mobious",
-        "raja"
+        "raja",
+        "daniel_kran"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-25T06:52:46.071Z",
+        "checkedAt": "2026-12-25T08:52:38.568Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 31,
+        "currentLikes": 32,
         "listComplete": true,
-        "confirmedBefore": 31,
+        "confirmedBefore": 32,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
