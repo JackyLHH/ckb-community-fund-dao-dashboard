@@ -57,6 +57,56 @@ export type ProposalOverride = {
 };
 
 export const proposalOverridesById: Record<string, ProposalOverride> = {
+  // Tranfr's requested funding and revised milestones: https://talk.nervos.org/t/11585/1
+  '11585': {
+    budgetLabel: '$6,500',
+    overviewObjective: {
+      en: 'Tranfr requests $6,500 over 12 weeks to bring its inactivity-based CKB asset recovery and handover tool to mainnet. The plan includes independent peer reviews, a production TypeScript SDK and mainnet demo, and opt-in email reminders.',
+      zh: 'Tranfr 申请 6,500 美元，计划用 12 周将基于不活跃期限的 CKB 资产找回与交接工具部署至主网。计划包括独立同行审查、生产版 TypeScript SDK、主网演示及自愿订阅的邮件提醒。',
+    },
+    overviewMilestones: [
+      {
+        title: 'M1: Security hardening and independent peer review',
+        titleEn: 'M1: Security hardening and independent peer review',
+        titleZh: 'M1：安全加固与独立同行审查',
+        description: 'Harden the contract, expand tests, and publish at least two independent peer reviews. The budget includes reviewer fees.',
+        descriptionZh: '加固合约、扩充测试，并公开至少两份独立同行审查报告。预算包含审查费用。',
+        budget: '$3,000',
+        etaEn: 'Weeks 1–5',
+        etaZh: '第 1–5 周',
+      },
+      {
+        title: 'M2: Immutable mainnet deployment',
+        titleEn: 'M2: Immutable mainnet deployment',
+        titleZh: 'M2：不可变主网部署',
+        description: 'After reviewer sign-off, deploy the immutable contract on CKB mainnet and publish deployment and reproducible build evidence.',
+        descriptionZh: '获得审查人员确认后，在 CKB 主网部署不可变合约，并公开部署和可复现构建的证据。',
+        budget: '$1,000',
+        etaEn: 'Weeks 6–7',
+        etaZh: '第 6–7 周',
+      },
+      {
+        title: 'M3: SDK v1.0 and live mainnet demo',
+        titleEn: 'M3: SDK v1.0 and live mainnet demo',
+        titleZh: 'M3：SDK v1.0 与主网演示',
+        description: 'Publish the TypeScript SDK v1.0, launch the mainnet demo, and document the reference wallet integration and lifecycle tests.',
+        descriptionZh: '发布 TypeScript SDK v1.0，上线主网演示，并记录钱包集成示例和完整流程测试。',
+        budget: '$1,500',
+        etaEn: 'Weeks 8–10',
+        etaZh: '第 8–10 周',
+      },
+      {
+        title: 'M4: Heartbeat reminders, final report and public release',
+        titleEn: 'M4: Heartbeat reminders, final report and public release',
+        titleZh: 'M4：心跳提醒、结项报告与公开发布',
+        description: 'Release opt-in email reminders for heartbeat deadlines along with documentation and a final public report.',
+        descriptionZh: '发布用于提醒心跳截止时间的订阅邮件，并公开使用文档和结项报告。',
+        budget: '$1,000',
+        etaEn: 'Weeks 9–12',
+        etaZh: '第 9–12 周',
+      },
+    ],
+  },
   // Rypto Phase 2's revised December 22 Deliverables & Milestones table: https://talk.nervos.org/t/11523/1
   '11523': {
     overviewMilestones: [
@@ -1002,9 +1052,20 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
   },
   '10613': {
     projectType: 'Infrastructure',
-    statusTags: ['vote-passed', 'executing'],
-    statusExplanationZh: '该提案已通过投票、进入已资助提案清单，目前仍有工作或里程碑正在执行。',
-    statusExplanationEn: 'The proposal passed voting, appears in the funded list, and still has work or milestones in progress.',
+    statusTags: ['vote-passed', 'completed'],
+    statusExplanationZh: '提案人已发布结项报告，确认 Vellum 资助项目已完成，三个里程碑均已获批。',
+    statusExplanationEn: 'The proposer’s completion report confirms that the Vellum grant is complete and all three milestones were approved.',
+    updates: [
+      {
+        title: 'Vellum grant completion report',
+        titleEn: 'Vellum grant completion report',
+        titleZh: 'Vellum 资助项目结项报告',
+        date: '2026-12-24T15:58:56.857Z',
+        url: 'https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613/30',
+        author: 'truthixify',
+        includeInDigest: true,
+      },
+    ],
     milestoneStructureZh: '首期资金 + 3 个里程碑',
     milestoneStructureEn: 'Initial Funding + 3 Milestones',
     executionComplete: true,

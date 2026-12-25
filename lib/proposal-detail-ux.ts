@@ -1,5 +1,5 @@
 import type { Proposal, ProposalStatusTag } from './proposals';
-import { applyProposalMilestoneCorrections, type ProposalOverride } from './proposal-overrides.ts';
+import { applyProposalMilestoneCorrections, applyProposalObjectiveOverride, type ProposalOverride } from './proposal-overrides.ts';
 import type { ProgressUpdateCategory } from './digest-activity';
 
 export type UpdateFilter = 'all' | 'milestone' | 'completion' | 'major';
@@ -17,9 +17,10 @@ export function reviewedDetailCache(cached: Proposal, review?: ProposalOverride,
     ...(review.overview ? { overview: currentRecord?.overview ?? review.overview } : {}),
     updates: onlyReviewed ? reviewedUpdates : [...new Map([...cached.updates, ...reviewedUpdates].map((update) => [update.url, update])).values()],
   };
-  return review.overviewMilestones || review.milestoneDescriptionZhByTitle || review.milestoneTitleZhByTitle
+  const withReviewedMilestones = review.overviewMilestones || review.milestoneDescriptionZhByTitle || review.milestoneTitleZhByTitle
     ? applyProposalMilestoneCorrections(proposal)
     : proposal;
+  return applyProposalObjectiveOverride(withReviewedMilestones);
 }
 
 // This is a display-only refinement for short, explicit report headings.
