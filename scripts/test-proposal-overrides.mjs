@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { reviewedDetailCache } from '../lib/proposal-detail-ux.ts';
+import { completionEvidenceByProposalId } from '../lib/status-evidence.ts';
 import { applyProposalObjectiveOverride, applyProposalMilestoneCorrections, proposalOverridesById } from '../lib/proposal-overrides.ts';
 
 const kaze = proposalOverridesById['10736'];
@@ -81,6 +82,40 @@ assert.deepEqual(
   ryptoMilestones,
 );
 assert.equal(proposalOverridesById['10364'].overview.milestones[0].budget, '$1,125');
+
+const tranfrSource = {
+  id: '11585',
+  status: 'discussion',
+  budgetLabel: null,
+  updates: [],
+  overview: {
+    objective: 'TypeScript SDK: enables developers and wallets to integrate Tranfr natively.',
+    milestones: [{ title: 'Phase 2 scope', budget: '$1,000' }],
+  },
+};
+const tranfr = reviewedDetailCache(tranfrSource, proposalOverridesById['11585']);
+assert.equal(tranfr.status, 'discussion');
+assert.equal(tranfr.budgetLabel, '$6,500');
+assert.match(tranfr.overview.objectiveEn, /12 weeks/);
+assert.match(tranfr.overview.objectiveZh, /12 周/);
+assert.deepEqual(tranfr.overview.milestones.map(({ title, budget, etaEn }) => [title.split(':')[0], budget, etaEn]), [
+  ['M1', '$3,000', 'Weeks 1–5'],
+  ['M2', '$1,000', 'Weeks 6–7'],
+  ['M3', '$1,500', 'Weeks 8–10'],
+  ['M4', '$1,000', 'Weeks 9–12'],
+]);
+assert.ok(tranfr.overview.milestones.every(({ titleZh, descriptionZh, etaZh }) => titleZh && descriptionZh && etaZh));
+assert.match(tranfr.overview.milestones[1].description, /reviewer sign-off/);
+assert.equal(tranfrSource.overview.milestones.length, 1);
+
+const vellumReview = proposalOverridesById['10613'];
+const vellumCompletion = vellumReview.updates?.find(({ url }) => url.endsWith('/10613/30'));
+assert.deepEqual(vellumReview.statusTags, ['vote-passed', 'completed']);
+assert.equal(vellumReview.executionComplete, true);
+assert.equal(vellumReview.overview.milestones.length, 4);
+assert.equal(vellumCompletion.url, completionEvidenceByProposalId['10613'].url);
+assert.equal(vellumCompletion.author, 'truthixify');
+assert.equal(vellumCompletion.date, '2026-12-24T15:58:56.857Z');
 
 const twineSource = { id: '11228', budgetLabel: '$12,000', status: 'discussion', updates: [{ url: 'source' }], overview: { objective: 'Forum source overview', milestones: [{ title: 'M1', description: 'Live roadmap', budget: '$2,400' }] } };
 const twine = applyProposalObjectiveOverride(twineSource);

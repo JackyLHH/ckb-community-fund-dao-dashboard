@@ -361,12 +361,13 @@ async function buildProgressDigestTopics(topic: Topic, previous: TopicState, cut
     const base = await buildDigestTopic(topic, previous, posts);
     const reviewedUpdates = proposalOverridesById[String(topic.id)]?.updates ?? [];
     // Reviewed entries can satisfy content eligibility after the normal author and time checks.
-    const progress = progressUpdatePosts(posts, previous, cutoffMs, (post) => reviewedUpdates.some((update) =>
+    const reviewedUpdateFor = (post: ForumPost) => reviewedUpdates.find((update) =>
       update.includeInDigest
       && update.url === topicUrl(topic, post.post_number)
       && update.author === post.username
       && update.date === post.created_at,
-    ));
+    );
+    const progress = progressUpdatePosts(posts, previous, cutoffMs, (post) => Boolean(reviewedUpdateFor(post)));
     return progress.map((post) => ({
       ...base,
       proposer: firstPost?.username ?? base.proposer,
@@ -376,7 +377,7 @@ async function buildProgressDigestTopics(topic: Topic, previous: TopicState, cut
       latestPostExcerpt: clipped(stripForumHtml(post.cooked)),
       latestPostNumber: post.post_number,
       newPostCount: 1,
-      updateCategory: classifyProgressUpdate(post.cooked),
+      updateCategory: classifyProgressUpdate(reviewedUpdateFor(post)?.titleEn ?? post.cooked),
     }));
   } catch {
     // A failed topic fetch must never create an unverified "progress update" email.

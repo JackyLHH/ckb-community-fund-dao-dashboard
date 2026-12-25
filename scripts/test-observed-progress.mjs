@@ -169,6 +169,30 @@ try{
  assert.deepEqual(await api.buildProgressDigestTopics(ckAutomataTopic,{...ckAutomataPrevious,last_posted_at:ckAutomataFix.created_at},ckAutomataCutoff),[]);
  selectedSource={highest_post_number:11,post_stream:{posts:[...ckAutomataPosts.slice(0,-1),{...ckAutomataFix,username:'other'}]}};
  assert.deepEqual(await api.buildProgressDigestTopics(ckAutomataTopic,ckAutomataPrevious,ckAutomataCutoff),[]);
+ const vellumCompletionPost = {
+  post_number:30, username:'truthixify', created_at:'2026-12-24T15:58:56.857Z',
+  cooked:'<p>Vellum grant completion and the upcoming CKBoost challenge</p><p>All three Vellum milestones have been approved, and the grant is complete!</p><p>I’m planning a two-week campaign on CKBoost funded separately from the grant.</p>',
+ };
+ const vellumSlug = 'dis-vellum-reputation-extension-on-did-ckb';
+ const vellumSource = 'https://talk.nervos.org/t/' + vellumSlug + '/10613/30';
+ const vellumTopic = {id:10613,slug:vellumSlug,title:'[DIS] Vellum',created_at:'2026-09-29T00:00:00Z',last_posted_at:vellumCompletionPost.created_at,posts_count:30};
+ const vellumPrevious = {topic_id:10613,posts_count:28,last_posted_at:'2026-12-24T08:22:00Z'};
+ const vellumCutoff = Date.parse('2026-12-24T08:22:00Z');
+ const vellumPosts = [
+  {post_number:1,username:'truthixify',cooked:'<p>Original proposal</p>'},
+  {post_number:29,username:'coordinator',created_at:'2026-12-24T11:00:00Z',cooked:'<p>The final milestone payment was completed.</p>'},
+  vellumCompletionPost,
+ ];
+ selectedSource={highest_post_number:30,post_stream:{posts:vellumPosts}};
+ const vellumUpdates = await api.buildProgressDigestTopics(vellumTopic,vellumPrevious,vellumCutoff);
+ assert.deepEqual(vellumUpdates.map(item=>item.latestPostNumber),[30]);
+ assert.deepEqual(vellumUpdates[0].updateCategory,{kind:'completion'});
+ for (const locale of ['zh','en']) {
+  const mail = api.digestMessage(locale,[],vellumUpdates,'https://offline.example/unsubscribe');
+  const telegram = api.telegramDigestMessages(locale,[],vellumUpdates).join('\n');
+  for (const content of [mail.html,mail.text,telegram]) assert.ok(content.includes(vellumSource));
+ }
+ assert.deepEqual(await api.buildProgressDigestTopics(vellumTopic,{...vellumPrevious,last_posted_at:vellumCompletionPost.created_at},vellumCutoff),[]);
  assert.equal(sends,0);
 }finally{globalThis.fetch=oldFetch;}
 console.log('Validated shared observed-work eligibility, Twine #16/#17 exclusion, author-owned bilingual Cellula #23, RIVET delivery and historical digest replay (offline, zero sends/state writes).');
