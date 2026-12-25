@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-25T00:37:55.620Z",
+  "checkedAt": "2026-12-25T06:52:50.085Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -388,7 +388,8 @@
         "tiago_morcego",
         "themurphbaht",
         "dondara",
-        "mobious"
+        "mobious",
+        "raja"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -450,15 +451,16 @@
         "tiago_morcego",
         "themurphbaht",
         "dondara",
-        "mobious"
+        "mobious",
+        "raja"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-24T19:37:53.277Z",
+        "checkedAt": "2026-12-25T06:52:46.071Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 30,
+        "currentLikes": 31,
         "listComplete": true,
-        "confirmedBefore": 30,
+        "confirmedBefore": 31,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
@@ -482,6 +484,23 @@
         "currentLikes": 1,
         "listComplete": true,
         "confirmedBefore": 1,
+        "confirmedAfter": 0,
+        "unresolvedUsers": [],
+        "issues": {}
+      }
+    },
+    "11589": {
+      "postId": 28724,
+      "seenBeforeDeadline": [],
+      "timestamps": {},
+      "orderedUsers": [],
+      "verification": {
+        "status": "open",
+        "checkedAt": "2026-12-25T06:52:46.071Z",
+        "deadline": "2027-01-01T06:08:51.098Z",
+        "currentLikes": 0,
+        "listComplete": true,
+        "confirmedBefore": 0,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
