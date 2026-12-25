@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-25T11:08:09.587Z",
+  "checkedAt": "2026-12-25T12:07:54.334Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -391,7 +391,8 @@
         "mobious",
         "raja",
         "daniel_kran",
-        "chris"
+        "chris",
+        "stanner16"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -422,7 +423,8 @@
         "astro": "2026-12-24T13:22:16.000Z",
         "tiago_morcego": "2026-12-24T14:15:26.000Z",
         "themurphbaht": "2026-12-24T15:20:32.000Z",
-        "chris": "2026-12-25T10:35:35.000Z"
+        "chris": "2026-12-25T10:35:35.000Z",
+        "stanner16": "2026-12-25T11:36:49.000Z"
       },
       "orderedUsers": [
         "matt_ckb",
@@ -457,15 +459,16 @@
         "mobious",
         "raja",
         "daniel_kran",
-        "chris"
+        "chris",
+        "stanner16"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-25T11:08:05.776Z",
+        "checkedAt": "2026-12-25T12:07:48.480Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 33,
+        "currentLikes": 34,
         "listComplete": true,
-        "confirmedBefore": 33,
+        "confirmedBefore": 34,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
