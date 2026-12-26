@@ -1,3 +1,5 @@
+import { isAuthorDeletedFirstPost } from './forum-first-post.js';
+
 export const DISCUSSION_PERIOD_MS = 7 * 24 * 60 * 60 * 1_000;
 
 export type LifecycleEvent = {
@@ -91,7 +93,7 @@ export type DiscussionEvidenceCheckpoint = {
 };
 
 type ForumEvidence = {
-  post_stream?: { posts?: Array<{ id: number; post_number: number;
+  post_stream?: { posts?: Array<{ id: number; post_number: number; user_deleted?: boolean; cooked?: string;
     reactions?: Array<{ id: string; count: number }>;
     actions_summary?: Array<{ id: number; count: number }> }> };
   reaction_users?: Array<{ id: string; count: number; users?: Array<{ username: string; created_at: string }> }>;
@@ -107,6 +109,7 @@ export async function readDiscussionEvidence(
 ) {
   const detail = await get(`/t/${topic.id}.json`);
   const post = detail.post_stream?.posts?.find((item) => item.post_number === 1);
+  if (isAuthorDeletedFirstPost(post)) return null;
   if (!post?.id || (!Array.isArray(post.reactions) && !Array.isArray(post.actions_summary))) throw new Error('Missing first-post like evidence');
   const count = post.reactions?.find((reaction) => reaction.id === 'heart')?.count
     ?? post.actions_summary?.find((action) => action.id === 2)?.count ?? 0;

@@ -1,3 +1,4 @@
+import { reviewedDeletedTopicSource } from './forum-first-post.js';
 import { reviewedProposalWithdrawal } from './proposal-withdrawals.js';
 import discussionEvidence from '../data/lifecycle.generated.json' with { type: 'json' };
 import rawDataset from '../data/proposals.generated.json' with { type: 'json' };
@@ -146,9 +147,12 @@ function isUpdateByProposalAuthor(
     && (update.source === 'forum' || isProposalProgressUpdate(update.title));
 }
 
+const availableProposals = sourceDataset.proposals.filter((proposal) => !reviewedDeletedTopicSource(proposal.id));
+
 export const dataset: ProposalDataset = {
   ...sourceDataset,
-  proposals: sourceDataset.proposals.map((proposal) => {
+  meta: { ...sourceDataset.meta, proposalCount: availableProposals.length },
+  proposals: availableProposals.map((proposal) => {
     const override = proposalOverridesById[proposal.id as keyof typeof proposalOverridesById];
     const merged = (override ? { ...proposal, ...override } : proposal) as Proposal;
     const withdrawal = reviewedProposalWithdrawal(merged.id);

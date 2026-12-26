@@ -10,7 +10,9 @@ process.env.RESEND_API_KEY = 'offline-only';
 const originalFetch = globalThis.fetch;
 const originalError = console.error;
 const recent = new Date(Date.now() - 3_600_000).toISOString();
-let migrationApplied = false, hasNewTopic = false, emails = 0, telegram = 0;
+let migrationApplied = false, hasNewTopic = false, includeDeletedTopic = false, emails = 0, telegram = 0;
+const deletedTopic = { id: 999998, slug: 'author-deleted', title: '[DIS] Deleted first post', closed: true,
+  posts_count: 1, created_at: recent, last_posted_at: recent };
 const patches = [];
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input instanceof Request ? input.url : input);
@@ -27,7 +29,9 @@ globalThis.fetch = async (input, init = {}) => {
     if (table === 'email_subscribers') return Response.json([]);
     if (table === 'digest_delivery_receipts') return init.method !== 'GET' ? new Response(null, { status: 204 }) : Response.json(['zh', 'en'].map(locale => ({ key: `lifecycle:telegram:${locale}:vote-ended:10583:offline` })));
   }
-  if (url.host === 'talk.nervos.org' && url.pathname.endsWith('/latest.json')) return Response.json({ topic_list: { topics: [{ id: 10583, slug: 'offline-topic', title: '[DIS] Offline source proposal', posts_count: 1, created_at: recent, last_posted_at: recent }] } });
+  if (url.host === 'talk.nervos.org' && url.pathname.endsWith('/latest.json')) return Response.json({ topic_list: { topics: [{ id: 10583, slug: 'offline-topic', title: '[DIS] Offline source proposal', posts_count: 1, created_at: recent, last_posted_at: recent }, ...(includeDeletedTopic ? [deletedTopic] : [])] } });
+  if (url.pathname === '/t/999998.json') return Response.json({ closed: true, visible: true, deleted_at: null,
+    post_stream: { posts: [{ post_number: 1, username: 'builder', user_deleted: true, cooked: '<p>(topic deleted by author)</p>' }] } });
   if (url.host === 'talk.nervos.org' && url.pathname.startsWith('/t/')) return Response.json({ post_stream: { posts: [{ post_number: 1, username: 'builder', cooked: '<p>This proposal requests $5,000 for an open-source application.</p>' }] } });
   if (url.host === 'raw.githubusercontent.com') return Response.json({ version: 1, enabledAt: new Date(Date.now() - 86_400_000).toISOString(), events: hasNewTopic ? [{ id: 'vote-ended:10583:offline', topicId: 10583, kind: 'vote-ended', occurredAt: recent, sourceUrl: 'https://offline.example/vote', totalVotes: 1, yesPercent: 100, approved: true }] : [], discussions: {} });
   if (url.pathname === '/api/translation') return Response.json({ ok: false });
@@ -49,6 +53,12 @@ try {
   const duplicateOnly = await run();
   assert.equal(duplicateOnly.status, 200);
   assert.equal(patches.at(-1).status, 'no_changes', 'The final run-summary path also retains no_changes when receipts suppress all sends');
+  hasNewTopic = false;
+  includeDeletedTopic = true;
+  const deletedOnly = await run();
+  assert.equal(deletedOnly.status, 200);
+  assert.deepEqual(await deletedOnly.json(), { ok: true, changes: 0, sent: 0 });
+  assert.equal(patches.at(-1).status, 'no_changes');
   assert.equal(emails, 0); assert.equal(telegram, 0);
   assert.ok(!patches.some((patch) => patch.status === 'completed'));
 } finally { globalThis.fetch = originalFetch; console.error = originalError; }

@@ -26,6 +26,11 @@ const evidenceSource = async (path) => {
 };
 const evidence = await readDiscussionEvidence({ id: 123, created_at: createdAt }, undefined, evidenceSource, deadline + 10000);
 assert.equal(evidence.likes, 30, 'Late likes must not turn a failed discussion into an eligible one');
+const deletedEvidence = await readDiscussionEvidence({ id: 123, created_at: createdAt }, undefined, async (path) => {
+  assert.equal(path, '/t/123.json');
+  return { closed: true, post_stream: { posts: [{ id: 456, post_number: 1, user_deleted: true }] } };
+}, deadline + 10000);
+assert.equal(deletedEvidence, null, 'A deleted first post cannot create a zero-like discussion outcome');
 assert.equal((await readDiscussionEvidence({ id: 123, created_at: createdAt }, undefined, evidenceSource, deadline - 1)).likes, null, 'Do not publish before the 7-day window closes');
 await assert.rejects(() => readDiscussionEvidence({ id: 123, created_at: createdAt }, undefined,
   async () => ({ post_stream: { posts: [{ id: 456, post_number: 1 }] } })), /Missing first-post/);

@@ -69,8 +69,8 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         title: 'M1: Security hardening and independent peer review',
         titleEn: 'M1: Security hardening and independent peer review',
         titleZh: 'M1：安全加固与独立同行审查',
-        description: 'Harden the contract, expand tests, and publish at least two independent peer reviews. The budget includes reviewer fees.',
-        descriptionZh: '加固合约、扩充测试，并公开至少两份独立同行审查报告。预算包含审查费用。',
+        description: 'Weeks 1–5: Harden the contract, expand tests, and publish at least two independent peer reviews. The budget includes reviewer fees.',
+        descriptionZh: '第 1–5 周：加固合约、扩充测试，并公开至少两份独立同行审查报告。预算包含审查费用。',
         budget: '$3,000',
         etaEn: 'Weeks 1–5',
         etaZh: '第 1–5 周',
@@ -79,8 +79,8 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         title: 'M2: Immutable mainnet deployment',
         titleEn: 'M2: Immutable mainnet deployment',
         titleZh: 'M2：不可变主网部署',
-        description: 'After reviewer sign-off, deploy the immutable contract on CKB mainnet and publish deployment and reproducible build evidence.',
-        descriptionZh: '获得审查人员确认后，在 CKB 主网部署不可变合约，并公开部署和可复现构建的证据。',
+        description: 'Weeks 6–7: After reviewer sign-off, deploy the immutable contract on CKB mainnet and publish deployment and reproducible build evidence.',
+        descriptionZh: '第 6–7 周：获得审查人员确认后，在 CKB 主网部署不可变合约，并公开部署和可复现构建的证据。',
         budget: '$1,000',
         etaEn: 'Weeks 6–7',
         etaZh: '第 6–7 周',
@@ -89,8 +89,8 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         title: 'M3: SDK v1.0 and live mainnet demo',
         titleEn: 'M3: SDK v1.0 and live mainnet demo',
         titleZh: 'M3：SDK v1.0 与主网演示',
-        description: 'Publish the TypeScript SDK v1.0, launch the mainnet demo, and document the reference wallet integration and lifecycle tests.',
-        descriptionZh: '发布 TypeScript SDK v1.0，上线主网演示，并记录钱包集成示例和完整流程测试。',
+        description: 'Weeks 8–10: Publish the TypeScript SDK v1.0, launch the mainnet demo, and document the reference wallet integration and lifecycle tests.',
+        descriptionZh: '第 8–10 周：发布 TypeScript SDK v1.0，上线主网演示，并记录钱包集成示例和完整流程测试。',
         budget: '$1,500',
         etaEn: 'Weeks 8–10',
         etaZh: '第 8–10 周',
@@ -99,8 +99,8 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         title: 'M4: Heartbeat reminders, final report and public release',
         titleEn: 'M4: Heartbeat reminders, final report and public release',
         titleZh: 'M4：心跳提醒、结项报告与公开发布',
-        description: 'Release opt-in email reminders for heartbeat deadlines along with documentation and a final public report.',
-        descriptionZh: '发布用于提醒心跳截止时间的订阅邮件，并公开使用文档和结项报告。',
+        description: 'Weeks 9–12: Release opt-in email reminders for heartbeat deadlines along with documentation and a final public report.',
+        descriptionZh: '第 9–12 周：发布用于提醒心跳截止时间的订阅邮件，并公开使用文档和结项报告。',
         budget: '$1,000',
         etaEn: 'Weeks 9–12',
         etaZh: '第 9–12 周',
@@ -317,7 +317,9 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
     milestoneDescriptionZhByTitle: {"Kickoff (Month 0)": "在已可进行交易的测试网上开始工作（Month 0，第 0 个月）。每笔付款前都需在 Nervos Talk 发布公开进展报告，由提案人逐项标明验收事项已完成或仍待完成。当前里程碑仍有未完成验收事项时，不申请下一笔付款。", "Milestone 4 — Website, guides, and store listings (Month 4)": "twine-web：提供指南与帮助、实时的 kind 31420 交易挂单簿，以及根据 kind 31421 中的容量和健康状态生成的枢纽目录。目前网站仅为下载页面。支持中继故障转移和挂单方中继列表（NIP-65），避免单个中继失效导致挂单簿不可见。由守护进程时钟控制未刷新挂单的到期，并添加 NIP-40 expiration 标签。"},
     overviewObjective: {"zh": "Twine 让买卖双方用 CKB 兑换本地法币，而 CKB 始终留在双方原本就自行控制的 Fiber 通道中。买家直接向卖家付款。Twine 记录付款方式和交易时限，不托管现金，也不处理付款。", "en": "Twine lets a seller and a buyer trade CKB for local currency while the CKB stays in Fiber channels they already control. The buyer pays the seller directly. Twine records the payment method and the clock. It does not hold the cash or process the payment."},
   },
+  // The original applications request $5,000 USD each.
   '11031': {
+    budgetLabel: '$5,000 USD',
     updates: [
       {
         "title": "CKB IDL — Milestone 0 Foundation Report",
@@ -330,6 +332,7 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
     ],
   },
   '10937': {
+    budgetLabel: '$5,000 USD',
     updates: [
       {
         title: 'Concurrent pledge retry is live, and a two-wallet test passed on testnet',

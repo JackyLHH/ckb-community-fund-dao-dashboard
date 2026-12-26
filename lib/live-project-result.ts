@@ -11,18 +11,19 @@ export class PublicSourceError extends Error {
 export type ProjectReadResult<T> = {
   proposal: T | null;
   state: 'live' | 'fallback';
-  error: 'not-found' | 'unavailable' | null;
+  error: 'not-found' | 'unavailable' | 'source-deleted' | null;
 };
 
 // Keep a good record visible when a single detail source fails, while exposing
 // the failure explicitly instead of presenting a cached record as freshly read.
 export async function resolveDetailSource<T>(
   base: T | null,
-  read: () => Promise<T>,
+  read: () => Promise<T | null>,
   prepareFallback: (value: T) => Promise<T> = async (value) => value,
 ): Promise<ProjectReadResult<T>> {
   try {
-    return { proposal: await read(), state: 'live', error: null };
+    const proposal = await read();
+    return { proposal, state: 'live', error: proposal === null ? 'source-deleted' : null };
   } catch (error) {
     let proposal = base;
     if (base) {

@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { dataset, type Proposal, type ProposalDataset } from '@/lib/proposals';
 import { loadLiveDataset, loadLiveProjectWithState, translateLiveDataset, translateLiveProposal, type LiveDataState } from '@/lib/live-data';
+import type { ProjectReadResult } from '@/lib/live-project-result';
 import { reviewedDetailCache, validProposalId } from '@/lib/proposal-detail-ux';
+import { reviewedDeletedTopicSource } from '@/lib/forum-first-post.js';
 import { proposalOverridesById } from '@/lib/proposal-overrides';
 
 const detailMemory = new Map<string, Proposal>();
@@ -58,7 +60,7 @@ export function useLiveDataset() {
 export function useLiveProject(id: string | null, initialProposal?: Proposal) {
   const [proposal, setProposal] = useState<Proposal | null>(initialProposal ?? null);
   const [state, setState] = useState<LiveDataState>('loading');
-  const [error, setError] = useState<'invalid' | 'not-found' | 'unavailable' | null>(null);
+  const [error, setError] = useState<'invalid' | ProjectReadResult<Proposal>['error']>(null);
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
@@ -71,7 +73,8 @@ export function useLiveProject(id: string | null, initialProposal?: Proposal) {
     let active = true;
     let refreshing = false;
     let generation = 0;
-    const cached = initialProposal?.id === proposalId ? initialProposal : readDetailCache(proposalId);
+    const cached = reviewedDeletedTopicSource(proposalId) ? null
+      : initialProposal?.id === proposalId ? initialProposal : readDetailCache(proposalId);
     queueMicrotask(() => {
       if (!active) return;
       setProposal(cached);
@@ -102,8 +105,13 @@ export function useLiveProject(id: string | null, initialProposal?: Proposal) {
             try { window.sessionStorage.setItem(detailCacheKey(proposalId), JSON.stringify(translated)); } catch { /* Storage is optional. */ }
           }).catch(() => { /* Keep the source record already displayed. */ });
         } else {
+          if (result.error === 'source-deleted') {
+            setProposal(null);
+            detailMemory.delete(proposalId);
+            try { window.sessionStorage.removeItem(detailCacheKey(proposalId)); } catch { /* Storage is optional. */ }
+          }
           setError(result.error ?? 'unavailable');
-          setState('fallback');
+          setState(result.state);
         }
       } catch {
         if (active) { setState('fallback'); setError('unavailable'); }

@@ -100,11 +100,12 @@ export function LiveProjectDetail({ id, initialProposal }: { id?: string; initia
   if (!proposal) {
     const missingId = idResolved && !resolvedId;
     const loading = !missingId && !error && state === 'loading';
+    const sourceDeleted = error === 'source-deleted';
     return <div className="min-h-screen bg-background text-foreground"><SiteHeader /><main id="main-content" tabIndex={-1}>
       {loading ? <DetailSkeleton label={t('正在读取提案；已有记录会优先展示', 'Loading proposal; available records are shown first')} /> : <section className="mx-auto min-h-[55vh] max-w-2xl px-5 py-16">
-        <p className="text-sm font-semibold text-primary">{t('提案记录', 'Proposal record')}</p><h1 className="mt-4 text-3xl font-bold">{missingId || error === 'invalid' ? t('提案编号无效', 'Invalid proposal ID') : error === 'not-found' ? t('没有找到这个提案', 'Proposal not found') : t('暂时无法读取提案', 'Proposal temporarily unavailable')}</h1>
-        <p className="mt-4 leading-7 text-muted-foreground">{missingId || error === 'invalid' ? t('请从提案目录打开记录，或检查链接中的编号。', 'Open a record from the directory or check the ID in the link.') : error === 'not-found' ? t('原始来源返回了不存在的记录，请检查编号。', 'The original source returned a missing record. Please check the ID.') : t('公开来源可能连接失败或暂时限制访问，这不代表提案已被删除。请稍后重试。', 'The public source may be offline or rate-limited. This does not mean the proposal was deleted. Please try again.')}</p>
-        <div className="mt-6 flex flex-wrap gap-3">{!missingId && error !== 'invalid' && <button type="button" onClick={retry} className={action}><RefreshCw className="size-4" aria-hidden="true" />{t('重新读取', 'Try again')}</button>}<Link href="/projects" className={action}>{t('返回提案目录', 'Back to proposals')}</Link></div>
+        <p className="text-sm font-semibold text-primary">{t('提案记录', 'Proposal record')}</p><h1 className="mt-4 text-3xl font-bold">{missingId || error === 'invalid' ? t('提案编号无效', 'Invalid proposal ID') : sourceDeleted ? t('原始提案已被作者删除', 'The author deleted the original proposal') : error === 'not-found' ? t('没有找到这个提案', 'Proposal not found') : t('暂时无法读取提案', 'Proposal temporarily unavailable')}</h1>
+        <p className="mt-4 leading-7 text-muted-foreground">{missingId || error === 'invalid' ? t('请从提案目录打开记录，或检查链接中的编号。', 'Open a record from the directory or check the ID in the link.') : sourceDeleted ? t('论坛首帖已删除，此记录已从提案目录移除。', 'The first forum post was deleted and this entry was removed from the proposal directory.') : error === 'not-found' ? t('原始来源返回了不存在的记录，请检查编号。', 'The original source returned a missing record. Please check the ID.') : t('公开来源可能连接失败或暂时限制访问，这不代表提案已被删除。请稍后重试。', 'The public source may be offline or rate-limited. This does not mean the proposal was deleted. Please try again.')}</p>
+        <div className="mt-6 flex flex-wrap gap-3">{!missingId && !sourceDeleted && error !== 'invalid' && <button type="button" onClick={retry} className={action}><RefreshCw className="size-4" aria-hidden="true" />{t('重新读取', 'Try again')}</button>}<Link href="/projects" className={action}>{t('返回提案目录', 'Back to proposals')}</Link></div>
       </section>}
       </main><SiteFooter /></div>;
   }

@@ -9,6 +9,7 @@ import {
 } from '../lib/proposals.js';
 import { proposalOverridesById } from '../lib/proposal-overrides.js';
 import { reviewedProposalWithdrawal } from '../lib/proposal-withdrawals.js';
+import { isAuthorDeletedFirstPost, reviewedDeletedTopicSource } from '../lib/forum-first-post.js';
 import { cleanProposalTitle, looksLikeProposal } from '../lib/proposal-title.js';
 import { proposalOverviewTranslationsById } from '../lib/proposal-overview-translations.js';
 import { discussionDeadline, lifecycleLabel, lifecycleStatus, pendingLifecycleEvents, readDiscussionEvidence, type LifecycleEvent, type LifecycleSnapshot } from '../lib/digest-lifecycle.js';
@@ -66,6 +67,7 @@ type ForumPost = {
   name?: string | null;
   created_at?: string;
   cooked?: string;
+  user_deleted?: boolean;
 };
 type TopicDetail = {
   highest_post_number?: number;
@@ -298,6 +300,7 @@ async function fetchTopicDetail(topic: Topic) {
   };
   const detail = await load();
   const posts = detail.post_stream?.posts ?? [];
+  if (isAuthorDeletedFirstPost(posts.find((post) => post.post_number === 1))) return posts;
   const highest = detail.highest_post_number ?? posts.at(-1)?.post_number ?? topic.posts_count ?? 1;
   if (!posts.some((post) => post.post_number === highest) && highest > 1) {
     const latestWindow = await load(`?post_number=${highest}`);
@@ -307,7 +310,7 @@ async function fetchTopicDetail(topic: Topic) {
     .sort((a, b) => a.post_number - b.post_number);
 }
 
-async function buildDigestTopic(topic: Topic, previous?: TopicState, knownPosts?: ForumPost[]): Promise<DigestTopic> {
+async function buildDigestTopic(topic: Topic, previous?: TopicState, knownPosts?: ForumPost[]): Promise<DigestTopic | null> {
   const id = String(topic.id);
   const proposal = proposalById.get(id);
   const override = proposalOverridesById[id];
@@ -331,6 +334,7 @@ async function buildDigestTopic(topic: Topic, previous?: TopicState, knownPosts?
   } satisfies DigestTopic;
   try {
     const posts = knownPosts ?? await fetchTopicDetail(topic);
+    if (isAuthorDeletedFirstPost(posts.find((post) => post.post_number === 1))) return null;
     const firstPost = posts.find((post) => post.post_number === 1) ?? posts[0];
     const latestPost = posts.at(-1) ?? firstPost;
     const firstText = stripForumHtml(firstPost?.cooked);
@@ -359,6 +363,7 @@ async function buildProgressDigestTopics(topic: Topic, previous: TopicState, cut
     const firstPost = posts.find((post) => post.post_number === 1) ?? posts[0];
     const firstText = stripForumHtml(firstPost?.cooked);
     const base = await buildDigestTopic(topic, previous, posts);
+    if (!base) return [];
     const reviewedUpdates = proposalOverridesById[String(topic.id)]?.updates ?? [];
     // Reviewed entries can satisfy content eligibility after the normal author and time checks.
     const reviewedUpdateFor = (post: ForumPost) => reviewedUpdates.find((update) =>
@@ -838,7 +843,7 @@ async function lifecycleDigestTopics(topics: Topic[]): Promise<DigestTopic[]> {
   const budgetEnd = now + 12_000;
   for (let offset = 0; offset < due.length && Date.now() < budgetEnd; offset += 4) {
     const batch = due.slice(offset, offset + 4);
-    const observed = await Promise.allSettled(batch.map(async (topic): Promise<LifecycleEvent> => {
+    const observed = await Promise.allSettled(batch.map(async (topic): Promise<LifecycleEvent | null> => {
       const evidence = await readDiscussionEvidence(topic, snapshot.discussions[String(topic.id)], async (path) => {
         const remaining = budgetEnd - Date.now();
         if (remaining <= 0) throw new Error('Discussion verification time budget exceeded');
@@ -846,13 +851,14 @@ async function lifecycleDigestTopics(topics: Topic[]): Promise<DigestTopic[]> {
         if (!result.ok) throw new Error(`Discussion source ${result.status}`);
         return result.json();
       }, now);
+      if (!evidence) return null;
       if (evidence.likes === null) throw new Error('Unverified discussion deadline');
       return { id: `discussion-ended:${topic.id}`, topicId: topic.id, kind: 'discussion-ended', likes: evidence.likes,
         occurredAt: new Date(discussionDeadline(topic.created_at)).toISOString(), sourceUrl: topicUrl(topic, 1) };
     }));
     for (const [index, result] of observed.entries()) {
-      if (result.status === 'fulfilled') events.push(result.value);
-      else console.error(`Proposal ${batch[index].id}: discussion deadline verification deferred`, result.reason);
+      if (result.status === 'rejected') console.error(`Proposal ${batch[index].id}: discussion deadline verification deferred`, result.reason);
+      else if (result.value) events.push(result.value);
     }
   }
   const byId = new Map(topics.map((topic) => [topic.id, topic]));
@@ -926,18 +932,20 @@ async function digest(request: Request) {
       if (runId) await db<void>('digest_runs', `id=eq.${runId}`, { method: 'PATCH', body: { status: 'seeded', completed_at: new Date().toISOString() } });
       return json({ ok: true, seeded: topics.length, sent: 0 });
     }
+    const eligibleTopics = topics.filter((topic) => !reviewedDeletedTopicSource(topic.id));
     const byId = new Map(previous.map((item) => [item.topic_id, item]));
     const cutoffMs = Date.now() - DIGEST_LOOKBACK_MS;
-    const fresh = topics.filter((topic) => !byId.has(topic.id) && isRecentTopic(topic, cutoffMs));
-    const changed = topics.filter((topic) => {
+    const fresh = eligibleTopics.filter((topic) => !byId.has(topic.id) && isRecentTopic(topic, cutoffMs));
+    const changed = eligibleTopics.filter((topic) => {
       const old = byId.get(topic.id);
       return Boolean(old && topicChanged(topic, old));
     });
-    const [freshDigestTopics, progressTopicGroups, lifecycleTopics] = await Promise.all([
+    const [freshDetails, progressTopicGroups, lifecycleTopics] = await Promise.all([
       Promise.all(fresh.map((topic) => buildDigestTopic(topic))),
       Promise.all(changed.map((topic) => buildProgressDigestTopics(topic, byId.get(topic.id)!, cutoffMs))),
-      lifecycleDigestTopics(topics),
+      lifecycleDigestTopics(eligibleTopics),
     ]);
+    const freshDigestTopics = freshDetails.filter((item): item is DigestTopic => item !== null);
     const updatedDigestTopics = progressTopicGroups.flat();
     if (!freshDigestTopics.length && !updatedDigestTopics.length && !lifecycleTopics.length) {
       await saveStates(topics);
