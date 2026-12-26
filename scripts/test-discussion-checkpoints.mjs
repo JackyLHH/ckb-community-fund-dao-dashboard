@@ -43,7 +43,7 @@ try{
  await writeFile(join(temporary,'package.json'),'{"type":"module"}');
  // Before a reviewed withdrawal, missing historical evidence still fails.
  await writeFile(join(temporary,'lib/proposal-withdrawals.js'),'export const reviewedProposalWithdrawal = () => null;');
- for(const [from,to] of [['scripts/sync-lifecycle.mjs','scripts/sync-lifecycle.mjs'],['lib/digest-lifecycle.ts','lib/digest-lifecycle.ts'],['lib/proposal-title.js','lib/proposal-title.js']])await copyFile(new URL('../'+from,import.meta.url),join(temporary,to));
+ for(const [from,to] of [['scripts/sync-lifecycle.mjs','scripts/sync-lifecycle.mjs'],['lib/digest-lifecycle.ts','lib/digest-lifecycle.ts'],['lib/proposal-title.js','lib/proposal-title.js'],['lib/forum-first-post.js','lib/forum-first-post.js']])await copyFile(new URL('../'+from,import.meta.url),join(temporary,to));
  const start={version:1,enabledAt:'2026-10-19T00:00:00Z',checkedAt:null,events:[],discussions:{'11228':f.saved}};
  await writeFile(join(temporary,'data/lifecycle.generated.json'),JSON.stringify(start));await writeFile(join(temporary,'data/votes.generated.json'),'{"votes":{}}');
  await writeFile(join(temporary,'fixture.json'),JSON.stringify(f));

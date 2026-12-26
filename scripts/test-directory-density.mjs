@@ -185,7 +185,7 @@ try {
     const cardBoundary = elementWithAttribute(compiled.exports.render(false, false, midnightBoundary), 'data-proposal-field', 'updated');
     assert.equal(visibleText(cardBoundary, locale), locale === 'en' ? 'Oct 19, 2026' : '2026.10.19', 'Card dates use the Beijing calendar day across midnight');
     const compactBoundary = elementWithAttribute(compiled.exports.render(true, false, midnightBoundary), 'data-proposal-field', 'updated');
-    assert.equal(visibleText(compactBoundary, locale), locale === 'en' ? 'Updated Oct 18, 2026' : '更新于 2026年10月18日', 'Compact-mode UTC date behavior stays unchanged');
+    assert.equal(visibleText(compactBoundary, locale), locale === 'en' ? 'Updated Oct 19, 2026' : '更新于 2026年10月19日', 'Compact rows use the same Beijing calendar day as cards');
   }
 } finally { delete globalThis.__densityLocale; }
-console.log('Directory density: bilingual three-line cards with top-left statuses, plain right-aligned budget-row types, one-line icon metadata, Beijing card dates, resilient long/missing data, and unchanged compact rows.');
+console.log('Directory density: bilingual three-line cards with top-left statuses, plain right-aligned budget-row types, one-line icon metadata, Beijing dates for cards and compact rows, resilient long/missing data, and unchanged compact rows.');

@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanProposalTitle as cleanTitle, looksLikeProposal } from '../lib/proposal-title.js';
+import { isAuthorDeletedFirstPost, reviewedDeletedTopicSource } from '../lib/forum-first-post.js';
 import { selectForumProgressUpdates } from '../lib/proposal-update-title.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -130,7 +131,7 @@ async function loadCategoryTopics() {
     for (const topic of topics) topicsById.set(topic.id, topic);
     if (!data.topic_list?.more_topics_url || topics.length === 0) break;
   }
-  return [...topicsById.values()].filter((topic) => looksLikeProposal(topic.title));
+  return [...topicsById.values()].filter((topic) => looksLikeProposal(topic.title) && !reviewedDeletedTopicSource(topic.id));
 }
 
 async function enrichTopic(topic) {
@@ -141,7 +142,9 @@ async function enrichTopic(topic) {
     console.warn(`Could not enrich topic ${topic.id}: ${error.message}`);
   }
 
-  const firstPost = detail?.post_stream?.posts?.[0];
+  const originalPost = detail?.post_stream?.posts?.find((post) => post.post_number === 1);
+  if (isAuthorDeletedFirstPost(originalPost)) return null;
+  const firstPost = originalPost ?? detail?.post_stream?.posts?.[0];
   const cooked = firstPost?.cooked ?? '';
   const text = stripHtml(cooked || topic.excerpt || '');
   const links = extractLinks(cooked);
@@ -213,11 +216,12 @@ async function enrichTopic(topic) {
 
 async function main() {
   const topics = await loadCategoryTopics();
-  const proposals = await mapWithConcurrency(topics, 1, async (topic) => {
+  const enriched = await mapWithConcurrency(topics, 1, async (topic) => {
     const proposal = await enrichTopic(topic);
     await sleep(500);
     return proposal;
   });
+  const proposals = enriched.filter((proposal) => proposal !== null);
   proposals.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
   const usedSlugs = new Set();
   for (const proposal of proposals) {

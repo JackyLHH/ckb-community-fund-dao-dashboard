@@ -2,6 +2,7 @@ import { reviewedProposalWithdrawal } from '../lib/proposal-withdrawals.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { discussionDeadline, readDiscussionEvidence, reconcileVoteEventCorrection, voteLifecycleEvents } from '../lib/digest-lifecycle.ts';
+import { reviewedDeletedTopicSource } from '../lib/forum-first-post.js';
 import { looksLikeProposal } from '../lib/proposal-title.js';
 
 const output = new URL('../data/lifecycle.generated.json', import.meta.url);
@@ -58,7 +59,7 @@ try {
   for (const topic of topics.values()) {
     const id = String(topic.id);
     const eventId = `discussion-ended:${id}`;
-    if (existing.has(eventId)) continue;
+    if (existing.has(eventId) || reviewedDeletedTopicSource(id)) continue;
     const withdrawal = reviewedProposalWithdrawal(id, now);
     if (withdrawal) {
       // The reviewed withdrawal ends this application independently of the
@@ -69,6 +70,7 @@ try {
     }
     try {
       const evidence = await readDiscussionEvidence(topic, snapshot.discussions[id], get, now);
+      if (!evidence) continue;
       const { likes: _likes, ...checkpoint } = evidence;
       const previous = snapshot.discussions[id];
       const facts = value => ({ ...value, verification: { ...value.verification, checkedAt: '' } });

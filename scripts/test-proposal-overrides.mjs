@@ -105,6 +105,10 @@ assert.deepEqual(tranfr.overview.milestones.map(({ title, budget, etaEn }) => [t
   ['M4', '$1,000', 'Weeks 9–12'],
 ]);
 assert.ok(tranfr.overview.milestones.every(({ titleZh, descriptionZh, etaZh }) => titleZh && descriptionZh && etaZh));
+for (const milestone of tranfr.overview.milestones) {
+  assert.ok((milestone.descriptionEn ?? milestone.description).startsWith(milestone.etaEn));
+  assert.ok(milestone.descriptionZh.startsWith(milestone.etaZh));
+}
 assert.match(tranfr.overview.milestones[1].description, /reviewer sign-off/);
 assert.equal(tranfrSource.overview.milestones.length, 1);
 
@@ -182,4 +186,6 @@ crowdCellRoadmap.forEach(([, , stale, expected], index) => {
 });
 assert.equal(correctedRoadmap.reduce((sum, row) => sum + row.budget, 0), 5000);
 assert.equal(refreshed.status, oldCrowdCell.status);
-assert.equal(refreshed.budgetLabel, oldCrowdCell.budgetLabel);
+assert.equal(refreshed.budgetLabel, '$5,000 USD');
+assert.equal(oldCrowdCell.budgetLabel, '$5,000');
+assert.equal(proposalOverridesById['11031'].budgetLabel, '$5,000 USD');

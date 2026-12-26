@@ -8,6 +8,9 @@ let reads = 0;
 const success = await resolveDetailSource(cached, async () => { reads += 1; return fresh; });
 assert.deepEqual(success, { proposal: fresh, state: 'live', error: null });
 assert.equal(reads, 1, 'Successful reads need no duplicate source probe');
+const deleted = await resolveDetailSource(cached, async () => null);
+assert.deepEqual(deleted, { proposal: null, state: 'live', error: 'source-deleted' },
+  'Confirmed first-post deletion must replace a stale cached detail');
 const fallback = await resolveDetailSource(cached, async () => { throw new PublicSourceError(503, 'Unavailable'); });
 assert.equal(fallback.proposal, cached, 'A per-topic failure must preserve the reviewed cached record');
 assert.equal(fallback.state, 'fallback');

@@ -1,3 +1,4 @@
+import { isAuthorDeletedFirstPost, reviewedDeletedTopicSource } from './forum-first-post.js';
 import { reviewedProposalWithdrawal } from './proposal-withdrawals.js';
 import {
   dataset as fallbackDataset,
@@ -47,6 +48,7 @@ type CategoryTopic = {
   slug: string;
   title: string;
   excerpt?: string;
+  closed?: boolean;
   created_at: string;
   last_posted_at?: string;
   bumped_at?: string;
@@ -70,6 +72,7 @@ type TopicPost = {
   created_at?: string;
   updated_at?: string;
   cooked?: string;
+  user_deleted?: boolean;
   like_count?: number;
   actions_summary?: Array<{ id: number; count?: number }>;
   reactions?: Array<{ id: string; count: number }>;
@@ -582,11 +585,13 @@ function isRecentProposal(proposal: Proposal) {
   return Number.isFinite(age) && age >= 0 && age <= 45 * 24 * 60 * 60 * 1_000;
 }
 
-async function enrichProposalFromTopic(proposal: Proposal) {
-  if (!needsTopicEnrichment(proposal)) return proposal;
+async function enrichProposalFromTopic(proposal: Proposal, closed: boolean) {
+  if (!needsTopicEnrichment(proposal) && !(closed && isRecentProposal(proposal))) return proposal;
   try {
     const detail = await fetchJson<TopicResponse>(topicEndpoint(proposal.id));
-    const firstPost = detail.post_stream?.posts?.find((post) => post.post_number === 1) ?? detail.post_stream?.posts?.[0];
+    const originalPost = detail.post_stream?.posts?.find((post) => post.post_number === 1);
+    if (isAuthorDeletedFirstPost(originalPost)) return null;
+    const firstPost = originalPost ?? detail.post_stream?.posts?.[0];
     const cooked = firstPost?.cooked ?? '';
     const text = stripHtml(cooked);
     if (!text) return proposal;
@@ -628,7 +633,7 @@ async function fetchAllCategoryPages() {
     for (const topic of pageTopics) topics.set(topic.id, topic);
     if (!data.topic_list?.more_topics_url || pageTopics.length === 0) break;
   }
-  return { topics: [...topics.values()].filter((topic) => looksLikeProposal(topic.title)), usernames };
+  return { topics: [...topics.values()].filter((topic) => looksLikeProposal(topic.title) && !reviewedDeletedTopicSource(topic.id)), usernames };
 }
 
 async function fetchChainBalance() {
@@ -658,11 +663,12 @@ async function buildLiveDataset(): Promise<ProposalDataset> {
     fetchChainBalance().catch(() => null),
   ]);
   const funded = parseFundedTopic(fundedTopic);
-  const enrichedProposals = await Promise.all(category.topics
-    .map((topic) => mapCategoryTopic(topic, category.usernames, funded.entries, fetchedAt))
-    .map(enrichProposalFromTopic));
+  const enrichedProposals = await Promise.all(category.topics.map((topic) => {
+    const proposal = mapCategoryTopic(topic, category.usernames, funded.entries, fetchedAt);
+    return enrichProposalFromTopic(proposal, topic.closed === true);
+  }));
   // Publish factual source data without waiting for translation providers.
-  const proposals = enrichedProposals.map(prepareLiveProposal)
+  const proposals = enrichedProposals.filter((proposal): proposal is Proposal => proposal !== null).map(prepareLiveProposal)
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
   const usedSlugs = new Set<string>();
   for (const proposal of proposals) {
@@ -731,6 +737,7 @@ export function loadLiveDataset() {
 }
 
 export async function loadLiveProjectWithState(id: string, options: { forceRefresh?: boolean } = {}): Promise<ProjectReadResult<Proposal>> {
+  if (reviewedDeletedTopicSource(id)) return { proposal: null, state: 'live', error: 'source-deleted' };
   if (options.forceRefresh) {
     // A user-requested retry must not reuse the failed five-minute promise.
     datasetPromise = null;
@@ -741,6 +748,7 @@ export async function loadLiveProjectWithState(id: string, options: { forceRefre
   const proposalOverride = proposalOverridesById[id];
   const result = await resolveDetailSource<Proposal>(base, async () => {
     const detail = await fetchJson<TopicResponse>(topicEndpoint(id), { signal: AbortSignal.timeout(15_000) });
+    if (isAuthorDeletedFirstPost(detail.post_stream?.posts?.find((post) => post.post_number === 1))) return null;
     // A topic can exist outside the proposal category or be missing from a
     // temporarily unavailable listing. Do not invent its proposal fields.
     if (!base) throw new Error('Proposal listing is unavailable for this topic');
