@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-25T22:37:52.303Z",
+  "checkedAt": "2026-12-26T14:37:43.745Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -393,7 +393,8 @@
         "daniel_kran",
         "chris",
         "stanner16",
-        "apltang.bit"
+        "apltang.bit",
+        "rafa"
       ],
       "timestamps": {
         "charlie_kong_b": "2026-12-20T14:48:08.000Z",
@@ -463,15 +464,16 @@
         "daniel_kran",
         "chris",
         "stanner16",
-        "apltang.bit"
+        "apltang.bit",
+        "rafa"
       ],
       "verification": {
         "status": "open",
-        "checkedAt": "2026-12-25T16:43:42.481Z",
+        "checkedAt": "2026-12-26T14:37:40.724Z",
         "deadline": "2026-12-27T12:43:53.624Z",
-        "currentLikes": 35,
+        "currentLikes": 36,
         "listComplete": true,
-        "confirmedBefore": 35,
+        "confirmedBefore": 36,
         "confirmedAfter": 0,
         "unresolvedUsers": [],
         "issues": {}
