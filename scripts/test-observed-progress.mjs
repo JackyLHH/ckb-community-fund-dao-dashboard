@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 import { classifyProgressUpdate, isMeaningfulProgressUpdate, stripForumHtml, progressUpdatePosts } from '../lib/digest-activity.ts';
 import { isProposalProgressUpdate } from '../lib/proposal-progress.ts';
 import { selectForumProgressUpdates } from '../lib/proposal-update-title.ts';
+import { reviewedDetailCache } from '../lib/proposal-detail-ux.ts';
 import { proposalOverridesById } from '../lib/proposal-overrides.ts';
 import { translateMissingProposalUpdates } from '../lib/proposal-update-translation.ts';
 const fixture = JSON.parse(await readFile(new URL('./fixtures/progress-evidence-nov23.json', import.meta.url), 'utf8'));
@@ -193,6 +194,52 @@ try{
   for (const content of [mail.html,mail.text,telegram]) assert.ok(content.includes(vellumSource));
  }
  assert.deepEqual(await api.buildProgressDigestTopics(vellumTopic,{...vellumPrevious,last_posted_at:vellumCompletionPost.created_at},vellumCutoff),[]);
+ const invisibookReport = {
+  post_number: 58,
+  username: 'Lawliet_Chan',
+  created_at: '2026-12-27T02:09:57.717Z',
+  cooked: '<p>Weekly Report</p><p>2026.12.27</p><ul><li>update the invisibook paper for ACM CCS</li><li>test multi-node performance of invisibook for ACM CCS paper</li></ul>',
+ };
+ const invisibookSlug = 'dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1';
+ const invisibookUrl = `https://talk.nervos.org/t/${invisibookSlug}/10015/58`;
+ const invisibookTopic = {
+  id: 10015, slug: invisibookSlug, title: '[DIS] Invisibook',
+  created_at: '2026-01-01T00:00:00Z', last_posted_at: invisibookReport.created_at, posts_count: 58,
+ };
+ const latestDigestCutoff = Date.parse('2026-12-26T08:22:26.014121Z');
+ const previousInvisibook = { topic_id: 10015, posts_count: 57, last_posted_at: '2026-12-14T02:19:01.196Z' };
+ const invisibookOpeningPost = { post_number: 1, username: 'Lawliet_Chan', cooked: '<p>Original proposal</p>' };
+ selectedSource = { highest_post_number: 58, post_stream: { posts: [invisibookOpeningPost, invisibookReport] } };
+ const invisibookUpdates = await api.buildProgressDigestTopics(invisibookTopic, previousInvisibook, latestDigestCutoff);
+ assert.deepEqual(invisibookUpdates.map(update => update.latestPostNumber), [58]);
+ assert.deepEqual(invisibookUpdates[0].updateCategory, { kind: 'weekly' });
+ assert.equal(invisibookUpdates[0].latestPostCreatedAt, invisibookReport.created_at);
+ const earlierInvisibookUpdate = { url: invisibookUrl.replace(/58$/, '56'), title: 'Earlier progress report' };
+ const invisibookDetail = reviewedDetailCache(
+  { id: '10015', status: 'executing', updates: [earlierInvisibookUpdate] },
+  proposalOverridesById['10015'],
+ );
+ assert.equal(invisibookDetail.status, 'executing');
+ assert.ok(invisibookDetail.updates.includes(earlierInvisibookUpdate));
+ assert.ok(!invisibookDetail.updates.some(update => /\/57(?:[?#]|$)/.test(update.url)));
+ const reviewedInvisibookUpdates = invisibookDetail.updates.filter(update => update.url === invisibookUrl);
+ assert.equal(reviewedInvisibookUpdates.length, 1);
+ const [reviewedInvisibook] = reviewedInvisibookUpdates;
+ assert.equal(reviewedInvisibook.date, invisibookReport.created_at);
+ assert.match(reviewedInvisibook.titleEn, /ACM CCS paper revisions and multi-node performance testing/);
+ assert.match(reviewedInvisibook.titleZh, /ACM CCS 论文修订与多节点性能测试/);
+ for (const locale of ['zh', 'en']) {
+  const mail = api.digestMessage(locale, [], invisibookUpdates, 'https://offline.example/unsubscribe');
+  const telegram = api.telegramDigestMessages(locale, [], invisibookUpdates).join('\n');
+  for (const content of [mail.html, mail.text, telegram]) assert.ok(content.includes(invisibookUrl));
+ }
+ assert.deepEqual(await api.buildProgressDigestTopics(invisibookTopic, {
+  ...previousInvisibook, last_posted_at: invisibookReport.created_at,
+ }, latestDigestCutoff), []);
+ selectedSource = { highest_post_number: 58, post_stream: { posts: [
+  invisibookOpeningPost, { ...invisibookReport, username: 'other' },
+ ] } };
+ assert.deepEqual(await api.buildProgressDigestTopics(invisibookTopic, previousInvisibook, latestDigestCutoff), []);
  assert.equal(sends,0);
 }finally{globalThis.fetch=oldFetch;}
 console.log('Validated shared observed-work eligibility, Twine #16/#17 exclusion, author-owned bilingual Cellula #23, RIVET delivery and historical digest replay (offline, zero sends/state writes).');
