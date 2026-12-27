@@ -1381,6 +1381,15 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         url: 'https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/47?u=jackylhh',
         author: 'Lawliet_Chan',
       },
+      {
+        title: 'Weekly Report — 2026.12.27: ACM CCS paper revisions and multi-node performance testing',
+        titleEn: 'Weekly Report — 2026.12.27: ACM CCS paper revisions and multi-node performance testing',
+        titleZh: '周报 2026.12.27：ACM CCS 论文修订与多节点性能测试',
+        date: '2026-12-27T02:09:57.717Z',
+        url: 'https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/58',
+        author: 'Lawliet_Chan',
+        includeInDigest: true,
+      },
     ],
   },
   '10583': {
