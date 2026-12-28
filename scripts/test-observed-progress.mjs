@@ -240,6 +240,52 @@ try{
   invisibookOpeningPost, { ...invisibookReport, username: 'other' },
  ] } };
  assert.deepEqual(await api.buildProgressDigestTopics(invisibookTopic, previousInvisibook, latestDigestCutoff), []);
+ const fiberLatchPilot = {
+  post_number: 9,
+  username: 'Ticoworld',
+  created_at: '2026-12-28T00:56:02.080Z',
+  cooked: '<p>Hi everyone, a FiberLatch update.</p><p>FiberLatch has now been tested with a real Fiber mainnet payment.</p><p>In a controlled pilot, a 1 CKB payment allowed three uses and the fourth was denied. Retrying recovered the saved result without consuming another use.</p>',
+ };
+ const fiberLatchSlug = 'dis-fiberlatch-access-open-source-access-control-for-fiber-payments';
+ const fiberLatchUrl = `https://talk.nervos.org/t/${fiberLatchSlug}/10414/9`;
+ const fiberLatchTopic = {
+  id: 10414, slug: fiberLatchSlug, title: '[DIS] FiberLatch Access',
+  created_at: '2026-06-23T13:00:25.375Z', last_posted_at: fiberLatchPilot.created_at, posts_count: 9,
+ };
+ const fiberLatchPrevious = { topic_id: 10414, posts_count: 8, last_posted_at: '2026-10-10T00:00:00Z' };
+ const fiberLatchCutoff = Date.parse('2026-12-27T08:22:26.136043Z');
+ const fiberLatchFirstPost = { post_number: 1, username: fiberLatchPilot.username, cooked: '<p>Original proposal</p>' };
+ selectedSource = { highest_post_number: 9, post_stream: { posts: [fiberLatchFirstPost, fiberLatchPilot] } };
+ const fiberLatchDigest = await api.buildProgressDigestTopics(fiberLatchTopic, fiberLatchPrevious, fiberLatchCutoff);
+ assert.deepEqual(fiberLatchDigest.map(update => update.latestPostNumber), [9]);
+ assert.deepEqual(fiberLatchDigest[0].updateCategory, { kind: 'general' });
+ assert.equal(fiberLatchDigest[0].latestPostCreatedAt, fiberLatchPilot.created_at);
+ const fiberLatchReview = proposalOverridesById['10414'];
+ const savedProposals = JSON.parse(await readFile(new URL('../data/proposals.generated.json', import.meta.url), 'utf8'));
+ const savedFiberLatch = savedProposals.proposals.find(proposal => proposal.id === '10414');
+ for (const { source, ...update } of savedFiberLatch.updates) {
+  assert.deepEqual(fiberLatchReview.updates.find(candidate => candidate.url === update.url), update);
+ }
+ const cachedFiberLatch = reviewedDetailCache(savedFiberLatch, fiberLatchReview);
+ assert.deepEqual(cachedFiberLatch.statusTags, ['vote-passed', 'completed']);
+ assert.equal(cachedFiberLatch.executionComplete, true);
+ const pilotEntries = cachedFiberLatch.updates.filter(update => update.url === fiberLatchUrl);
+ assert.equal(pilotEntries.length, 1);
+ assert.equal(pilotEntries[0].date, fiberLatchPilot.created_at);
+ assert.match(pilotEntries[0].titleEn, /Controlled Fiber mainnet payment pilot/);
+ assert.match(pilotEntries[0].titleZh, /受控的 Fiber 主网支付试点/);
+ for (const locale of ['zh', 'en']) {
+  const mail = api.digestMessage(locale, [], fiberLatchDigest, 'https://offline.example/unsubscribe');
+  const telegram = api.telegramDigestMessages(locale, [], fiberLatchDigest).join('\n');
+  for (const content of [mail.html, mail.text, telegram]) assert.ok(content.includes(fiberLatchUrl));
+ }
+ assert.deepEqual(await api.buildProgressDigestTopics(fiberLatchTopic, {
+  ...fiberLatchPrevious, last_posted_at: fiberLatchPilot.created_at,
+ }, fiberLatchCutoff), []);
+ selectedSource = { highest_post_number: 9, post_stream: { posts: [
+  fiberLatchFirstPost, { ...fiberLatchPilot, username: 'other' },
+ ] } };
+ assert.deepEqual(await api.buildProgressDigestTopics(fiberLatchTopic, fiberLatchPrevious, fiberLatchCutoff), []);
  assert.equal(sends,0);
 }finally{globalThis.fetch=oldFetch;}
 console.log('Validated shared observed-work eligibility, Twine #16/#17 exclusion, author-owned bilingual Cellula #23, RIVET delivery and historical digest replay (offline, zero sends/state writes).');

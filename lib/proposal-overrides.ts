@@ -1829,6 +1829,30 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
         },
       ],
     },
+    // Keep the historical reports shipped in the fallback proposal snapshot.
+    updates: [
+      {
+        title: 'FiberLatch Access — Weeks 1–2 Progress Update',
+        date: '2026-07-26T12:12:05.903Z',
+        url: 'https://talk.nervos.org/t/dis-fiberlatch-access-open-source-access-control-for-fiber-payments/10414/4',
+        author: 'Ticoworld',
+      },
+      {
+        title: 'FiberLatch Access — Weeks 3–4 Progress Update',
+        date: '2026-08-09T13:06:29.855Z',
+        url: 'https://talk.nervos.org/t/dis-fiberlatch-access-open-source-access-control-for-fiber-payments/10414/5',
+        author: 'Ticoworld',
+      },
+      {
+        title: 'FiberLatch Access — Controlled Fiber mainnet payment pilot',
+        titleEn: 'FiberLatch Access — Controlled Fiber mainnet payment pilot',
+        titleZh: 'FiberLatch Access：受控的 Fiber 主网支付试点',
+        date: '2026-12-28T00:56:02.080Z',
+        url: 'https://talk.nervos.org/t/dis-fiberlatch-access-open-source-access-control-for-fiber-payments/10414/9',
+        author: 'Ticoworld',
+        includeInDigest: true,
+      },
+    ],
   },
   '10070': {
     titleZh: 'Nexus Platform 提案',
