@@ -1,10 +1,10 @@
 {
   "version": 1,
   "address": "ckb1qyqnrg4jfx82g29l44q6d93jnrm5ytcp0d8sjfev2q",
-  "generatedAt": "2026-12-22T13:08:22.018Z",
+  "generatedAt": "2026-12-29T11:08:08.669Z",
   "complete": true,
   "sourceUrl": "https://mainnet-api.explorer.nervos.org/api/v1/address_transactions/ckb1qyqnrg4jfx82g29l44q6d93jnrm5ytcp0d8sjfev2q",
-  "transactionsScanned": 75,
+  "transactionsScanned": 76,
   "entries": [
     {
       "txHash": "0xd0d1203c89d6eb95923d56daa2095c722e48fa99efcb9c849603731520549583",
@@ -887,6 +887,20 @@
           "amountCkb": "769231"
         }
       ]
+    },
+    {
+      "txHash": "0x681ea711ba15ef8d9e391c6b83c9934b4c7d99941e0331f48cb56240f84f8bff",
+      "timestamp": "2026-12-29T10:42:13.328Z",
+      "amountShannons": "83333400000000",
+      "amountCkb": "833334",
+      "feeShannons": "1186",
+      "recipients": [
+        {
+          "address": "ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2fsjgr5kmk45na89d6956qpngkv05kzrqjr6ffs",
+          "amountShannons": "83333400000000",
+          "amountCkb": "833334"
+        }
+      ]
     }
   ],
   "balances": [
@@ -1264,6 +1278,11 @@
       "txHash": "0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb",
       "timestamp": "2026-12-22T12:24:55.714Z",
       "balanceShannons": "12479500141699752"
+    },
+    {
+      "txHash": "0x681ea711ba15ef8d9e391c6b83c9934b4c7d99941e0331f48cb56240f84f8bff",
+      "timestamp": "2026-12-29T10:42:13.328Z",
+      "balanceShannons": "12396166741698566"
     }
   ]
 }
