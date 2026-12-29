@@ -57,6 +57,21 @@ export type ProposalOverride = {
 };
 
 export const proposalOverridesById: Record<string, ProposalOverride> = {
+  // FiberNuts' original funding request and verified Milestone 2 report.
+  '11051': {
+    budgetLabel: '$6,000 USD',
+    updates: [
+      {
+        title: 'Milestone 2 report: Hosted LSP onboarding on CKB testnet',
+        titleEn: 'Milestone 2 report: Hosted LSP onboarding on CKB testnet',
+        titleZh: '里程碑 2 报告：CKB 测试网托管 LSP 接入',
+        date: '2026-12-28T16:01:59.537Z',
+        url: 'https://talk.nervos.org/t/dis-fibernuts-reliable-cashu-over-fiber-payments-with-hosted-lsp-onboarding/11051/17',
+        author: 'Code3ks',
+        includeInDigest: true,
+      },
+    ],
+  },
   // Tranfr's requested funding and revised milestones: https://talk.nervos.org/t/11585/1
   '11585': {
     budgetLabel: '$6,500',

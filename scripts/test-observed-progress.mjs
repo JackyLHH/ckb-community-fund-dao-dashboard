@@ -286,6 +286,50 @@ try{
   fiberLatchFirstPost, { ...fiberLatchPilot, username: 'other' },
  ] } };
  assert.deepEqual(await api.buildProgressDigestTopics(fiberLatchTopic, fiberLatchPrevious, fiberLatchCutoff), []);
+ const fiberNutsM2 = {
+  post_number: 17,
+  username: 'Code3ks',
+  created_at: '2026-12-28T16:01:59.537Z',
+  cooked: '<h2>M2 hosted LSP onboarding report</h2><p>Source release m2-hosted-lsp-onboarding, commit e70edec.</p><h3>Delivered work</h3><p>Hosted LSP onboarding was deployed to Pudge testnet. CI passed 642 tests. The December 28 checks moved no funds.</p>',
+ };
+ const fiberNutsSlug = 'dis-fibernuts-reliable-cashu-over-fiber-payments-with-hosted-lsp-onboarding';
+ const fiberNutsUrl = `https://talk.nervos.org/t/${fiberNutsSlug}/11051/17`;
+ const fiberNutsTopic = {
+  id: 11051, slug: fiberNutsSlug, title: '[DIS] FiberNuts',
+  created_at: '2026-10-26T14:46:54.890Z', last_posted_at: fiberNutsM2.created_at, posts_count: 17,
+ };
+ const fiberNutsPrevious = { topic_id: 11051, posts_count: 16, last_posted_at: '2026-12-28T08:22:26Z' };
+ const fiberNutsCutoff = Date.parse(fiberNutsPrevious.last_posted_at);
+ const fiberNutsFirst = { post_number: 1, username: 'Code3ks', cooked: '<p>Original proposal</p>' };
+ selectedSource = { highest_post_number: 17, post_stream: { posts: [fiberNutsFirst, fiberNutsM2] } };
+ const fiberNutsDigest = await api.buildProgressDigestTopics(fiberNutsTopic, fiberNutsPrevious, fiberNutsCutoff);
+ assert.deepEqual(fiberNutsDigest.map(update => update.latestPostNumber), [17]);
+ assert.deepEqual(fiberNutsDigest[0].updateCategory, { kind: 'milestone', milestone: '2', completion: false });
+ assert.equal(fiberNutsDigest[0].latestPostCreatedAt, fiberNutsM2.created_at);
+ assert.equal(fiberNutsDigest[0].budget, '$6,000 USD');
+ const previousMilestone = selectForumProgressUpdates([fibernuts], 'Code3ks', '11051', fiberNutsSlug)[0];
+ const fiberNutsDetail = reviewedDetailCache(
+  { id: '11051', status: 'executing', updates: [previousMilestone] }, proposalOverridesById['11051'],
+ );
+ assert.equal(fiberNutsDetail.status, 'executing');
+ assert.equal(fiberNutsDetail.budgetLabel, '$6,000 USD');
+ assert.deepEqual(fiberNutsDetail.updates.map(update => update.url), [previousMilestone.url, fiberNutsUrl]);
+ const reviewedM2 = fiberNutsDetail.updates[1];
+ assert.equal(reviewedM2.date, fiberNutsM2.created_at);
+ assert.match(reviewedM2.titleEn, /on CKB testnet/);
+ assert.match(reviewedM2.titleZh, /CKB 测试网/);
+ for (const locale of ['zh', 'en']) {
+  const mail = api.digestMessage(locale, [], fiberNutsDigest, 'https://offline.example/unsubscribe');
+  const telegram = api.telegramDigestMessages(locale, [], fiberNutsDigest).join('\n');
+  for (const content of [mail.html, mail.text, telegram]) assert.ok(content.includes(fiberNutsUrl));
+ }
+ assert.deepEqual(await api.buildProgressDigestTopics(fiberNutsTopic, {
+  ...fiberNutsPrevious, last_posted_at: fiberNutsM2.created_at,
+ }, fiberNutsCutoff), []);
+ selectedSource = { highest_post_number: 17, post_stream: { posts: [
+  fiberNutsFirst, { ...fiberNutsM2, username: 'other' },
+ ] } };
+ assert.deepEqual(await api.buildProgressDigestTopics(fiberNutsTopic, fiberNutsPrevious, fiberNutsCutoff), []);
  assert.equal(sends,0);
 }finally{globalThis.fetch=oldFetch;}
 console.log('Validated shared observed-work eligibility, Twine #16/#17 exclusion, author-owned bilingual Cellula #23, RIVET delivery and historical digest replay (offline, zero sends/state writes).');
