@@ -1,7 +1,7 @@
 {
   "version": 1,
   "enabledAt": "2026-10-19T03:11:05.039Z",
-  "checkedAt": "2026-12-28T10:52:49.673Z",
+  "checkedAt": "2026-12-31T15:07:50.100Z",
   "events": [
     {
       "id": "discussion-ended:10937",
@@ -245,6 +245,14 @@
       "likes": 36,
       "occurredAt": "2026-12-27T12:43:53.624Z",
       "sourceUrl": "https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/1"
+    },
+    {
+      "id": "discussion-ended:11585",
+      "kind": "discussion-ended",
+      "topicId": 11585,
+      "likes": 3,
+      "occurredAt": "2026-12-31T14:55:05.975Z",
+      "sourceUrl": "https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585/1"
     }
   ],
   "discussions": {
@@ -362,35 +370,6 @@
         "issues": {
           "qwin_daline": "activity-unavailable"
         }
-      }
-    },
-    "11585": {
-      "postId": 28692,
-      "seenBeforeDeadline": [
-        "ophiuchus",
-        "ticoworld",
-        "mdrx"
-      ],
-      "timestamps": {
-        "ophiuchus": "2026-12-24T16:53:18.000Z",
-        "ticoworld": "2026-12-25T22:07:05.000Z",
-        "mdrx": "2026-12-28T10:47:40.000Z"
-      },
-      "orderedUsers": [
-        "ophiuchus",
-        "ticoworld",
-        "mdrx"
-      ],
-      "verification": {
-        "status": "open",
-        "checkedAt": "2026-12-28T10:52:46.640Z",
-        "deadline": "2026-12-31T14:55:05.975Z",
-        "currentLikes": 3,
-        "listComplete": true,
-        "confirmedBefore": 3,
-        "confirmedAfter": 0,
-        "unresolvedUsers": [],
-        "issues": {}
       }
     },
     "11589": {
