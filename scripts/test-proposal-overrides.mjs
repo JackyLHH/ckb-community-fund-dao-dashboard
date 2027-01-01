@@ -81,7 +81,15 @@ assert.deepEqual(
   reviewedDetailCache(ryptoSource, proposalOverridesById['11523']).overview.milestones,
   ryptoMilestones,
 );
-assert.equal(proposalOverridesById['10364'].overview.milestones[0].budget, '$1,125');
+const ryptoPhase1 = proposalOverridesById['10364'];
+assert.deepEqual(ryptoPhase1.statusTags, ['vote-passed', 'completed']);
+assert.equal(ryptoPhase1.executionComplete, true);
+assert.match(ryptoPhase1.statusExplanationEn, /final campaign report/);
+assert.match(ryptoPhase1.statusExplanationZh, /结项报告/);
+assert.equal(completionEvidenceByProposalId['10364'].url,
+  'https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/12');
+assert.deepEqual(ryptoPhase1.overview.milestones.map(({ budget }) => budget), Array(4).fill('$1,125'));
+assert.equal(completionEvidenceByProposalId['11523'], undefined);
 
 const tranfrSource = {
   id: '11585',

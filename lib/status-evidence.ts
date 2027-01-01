@@ -277,6 +277,10 @@ export const voteEvidenceByProposalId: Record<string, ProposalVoting> = {
 export const invalidVotingProposalIds = new Set(['7943']);
 
 export const completionEvidenceByProposalId: Record<string, { label: string; url: string }> = {
+  '10364': {
+    label: 'Rypto Phase 1 completion report',
+    url: 'https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/12',
+  },
   '10613': {
     label: 'Vellum grant completion report',
     url: 'https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613/30',
