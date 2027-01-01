@@ -1738,9 +1738,9 @@ export const proposalOverridesById: Record<string, ProposalOverride> = {
     },
   },
   '10364': {
-    statusTags: ['vote-passed', 'executing'],
-    statusExplanationZh: '该提案已通过投票并列入资助清单，目前仍有工作或里程碑正在执行。',
-    statusExplanationEn: 'The proposal passed voting, appears in the funded list, and still has work or milestones in progress.',
+    statusTags: ['vote-passed', 'completed'],
+    statusExplanationZh: 'Rypto 一期活动已完成。提案人提交了结项报告，第四期款项已拨付。',
+    statusExplanationEn: 'Rypto Phase 1 is complete. The proposer published the final campaign report, and the fourth milestone payment was issued.',
     executionComplete: true,
     milestoneStructureZh: '4 个月度里程碑',
     milestoneStructureEn: '4 Monthly Milestones',
